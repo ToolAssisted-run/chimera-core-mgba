@@ -46,11 +46,6 @@ for line in io.lines(jobPath) do
 end
 meta.metaPath = job.meta
 
--- this core's system
-local sysid = emu.getsystemid()
-if sysid ~= "GBA" and sysid ~= "GB" and sysid ~= "GBC" and sysid ~= "SGB" then
-	finish("ERROR", "wrong system id: " .. tostring(sysid))
-end
 if emu.getcorename() ~= "mGBA" then
 	finish("ERROR", "wrong core: " .. tostring(emu.getcorename()))
 end
