@@ -1,0 +1,198 @@
+name: chimera waterbox core
+
+# Builds the core from a fresh clone, tests it, and publishes the package.
+#
+# The tests need no file of anyone's here: a Game Boy Advance program of this
+# repository's own (tests/gba-testprog.s, assembled with GNU as for ARM) and
+# a Game Boy cartridge of this repository's own (tests/make-testprog.py) read
+# the buttons, keep a battery memory, make a tone, read a tilt sensor and a
+# cartridge's clock. So these run here, as before a push:
+#   - the source is the pinned commit, and the package declares the
+#     controls the core has, with key names Chimera knows;
+#   - on the Game Boy Advance and the Game Boy: every button, lag frames,
+#     the picture off, the sound, Power, the saved data, the system bus;
+#     the tilt sensor; the cartridge clock; the four machines; the New
+#     Project window's suggestion; what is refused;
+#   - the sandboxed core gives the native build's results, with a savestate
+#     every frame, in a new sandbox half way, and after a rewind;
+#   - the package runs the test programs in Chimera's headless runner and
+#     in its window;
+#   - Chimera's own checks of the package pass.
+# What does not run here: the BIOS and boot ROMs (Nintendo's) and games,
+# which tests/roms-local and tests/games-local hold where they exist.
+
+on:
+  pull_request:
+    branches: [ "main" ]
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+  schedule:
+    # 06:20 UTC. A nightly is published only when main moved since the last
+    # one; the shared publishing workflow checks.
+    - cron: '20 6 * * *'
+
+# Keyed by the event as well as the branch: otherwise the nightly schedule
+# and a push to main cancel each other, and the publishing that depends on
+# the cancelled run is skipped with nothing reporting a failure.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: true
+
+env:
+  CHIMERA_REF: main
+
+jobs:
+
+  gate:
+    # Once per CPU, each on a runner of that CPU: a package is machine code for
+    # one CPU, and miniBox's guest toolchain builds for the CPU it runs on.
+    name: build and test for ${{ matrix.arch }} (native against sandbox, the package, Chimera's package checks)
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x86_64
+            runner: ubuntu-24.04
+          - arch: aarch64
+            runner: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          submodules: recursive
+
+      - name: Check out Chimera
+        uses: actions/checkout@v6
+        with:
+          repository: ToolAssisted-run/chimera
+          ref: ${{ env.CHIMERA_REF }}
+          path: chimera-checkout
+          submodules: recursive
+
+      - name: Install build dependencies
+        # The lib*-dev packages are what Chimera's own build needs; this
+        # core links none of them. binutils-arm-none-eabi assembles the
+        # Game Boy Advance test program.
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends meson ninja-build build-essential cmake pkg-config python3 curl xz-utils patch libgl1-mesa-dev libegl-dev libx11-dev libxext-dev libasound2-dev binutils-arm-none-eabi
+
+      - name: Cache Qt
+        uses: actions/cache@v4
+        with:
+          path: ~/qt
+          key: qt-6.12.0-linux-${{ matrix.arch }}-aqt-3.3.0
+
+      - name: Build Chimera (the engine, chimera-run and the window)
+        run: chimera-checkout/tools/ci-chimera.sh "$HOME/qt"
+
+      - name: Which Meson the runner has
+        # a build folder one Meson set up, another cannot read: the runner's
+        # Meson changed on 2026-11-12 and every cached miniBox build failed
+        id: meson
+        run: echo "version=$(meson --version)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache miniBox's sandbox toolchain
+        uses: actions/cache@v4
+        with:
+          path: |
+            chimera-checkout/extern/chimera-common-minibox/build/meson-linux
+            chimera-checkout/extern/chimera-common-minibox/build/meson-cpp
+          key: guest-cpp-meson${{ steps.meson.outputs.version }}-${{ runner.os }}-${{ matrix.arch }}-${{ hashFiles('chimera-checkout/extern/chimera-common-minibox/.git') }}-${{ hashFiles('chimera-checkout/extern/chimera-common-minibox/meson.build') }}
+
+      - name: Build miniBox (the sandbox, and its C++ toolchain)
+        run: |
+          mb="$PWD/chimera-checkout/extern/chimera-common-minibox"
+          [ -f "$mb/build/meson-linux/build.ninja" ] || meson setup "$mb/build/meson-linux" "$mb"
+          meson compile -C "$mb/build/meson-linux"
+          [ -f "$mb/build/meson-cpp/build.ninja" ] || meson setup "$mb/build/meson-cpp" "$mb" -Dguest_cpp=true
+          meson compile -C "$mb/build/meson-cpp"
+
+      - name: Lay the patches over mGBA (there are none yet)
+        run: sh ./waterbox/apply-patches.sh
+
+      - name: Build the native reference and the sandbox runner
+        run: |
+          meson setup build/meson-native -Dminibox_dir="$PWD/chimera-checkout/extern/chimera-common-minibox"
+          ninja -C build/meson-native
+
+      - name: Build the sandboxed core and the package
+        # The commit is the version the package is stamped with: this is the
+        # build that is published, so it is what a movie can name. A package
+        # built by hand is stamped "+local" instead.
+        env:
+          CORE_VERSION: ${{ github.sha }}
+        run: sh ./waterbox/build-package.sh -r "$GITHUB_WORKSPACE/chimera-checkout"
+
+      - name: Run the test script
+        # A run in which these did not pass has tested nothing, so they are
+        # asked for by name.
+        env:
+          CHIMERA_ROOT: ${{ github.workspace }}/chimera-checkout
+        run: |
+          rc=0
+          bash ./waterbox/run-gate.sh > gate.out 2>&1 || rc=$?
+          cat gate.out
+          [ "$rc" -eq 0 ]
+          for t in source:pinned package:fresh package:controls package:key-names package:suggest \
+                   gba:runs gba:buttons gba:lag gba:screen-off gba:colours gba:sound gba:power gba:save-data gba:bus gba:tilt \
+                   gba:sandbox gba:presses-change-the-run gba:state-every-frame gba:state-other-box gba:state-rewind \
+                   gb:runs gb:buttons gb:lag gb:screen-off gb:clock gb:sound gb:power gb:save-data gb:bus \
+                   consoles:models gb:sandbox gb:presses-change-the-run gb:state-every-frame gb:state-other-box \
+                   gb:state-rewind consoles:sandbox refused:wrong-machine refused:no-bios refused:no-game \
+                   refused:not-a-game refused:no-boot-rom engine:project engine:input-polls engine:project-gb; do
+            grep -q "^$t  *PASS " gate.out || { echo "$t did not pass"; exit 1; }
+          done
+
+      - name: Run the window test
+        # The package loaded by Chimera's own window (run headless, with no
+        # display): the test programs' memory against the headless runner's,
+        # the keys, and the New Project window's suggestion.
+        run: |
+          rc=0
+          bash ./tests/run-frontend.sh --chimera-root "$GITHUB_WORKSPACE/chimera-checkout" > window.out 2>&1 || rc=$?
+          cat window.out
+          [ "$rc" -eq 0 ]
+          for t in window:program window:program-gb window:keys window:suggest; do
+            grep -q "^$t  *PASS " window.out || { echo "$t did not pass"; exit 1; }
+          done
+
+      - name: Chimera's checks of the package
+        env:
+          CHIMERA_CORES_DIR: ${{ github.workspace }}/chimera-checkout/build/Cores
+        run: chimera-checkout/build/meson-linux/source/ui/test-packages
+
+      - name: Upload the package
+        uses: actions/upload-artifact@v7
+        with:
+          name: mgba-${{ github.sha }}-${{ matrix.arch }}
+          path: chimera-checkout/build/Cores/mgba.chimeraCore
+          if-no-files-found: error
+
+      - name: Upload the test output on failure
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: build-logs-${{ matrix.arch }}
+          path: |
+            gate.out
+            window.out
+
+  publish:
+    # What passed above, published as this core's own release: a dated `nightly-
+    # YYYY-MM-DD` from the scheduled run or one started by hand (a push to main
+    # publishes nothing), through the one workflow every Chimera core publishes
+    # with.
+    name: publish
+    needs: [ gate ]
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    permissions:
+      contents: write
+    uses: ToolAssisted-run/chimera/.github/workflows/publish-core.yml@main
+    with:
+      core-id: mgba
+      artifact: mgba-${{ github.sha }}
+      package: mgba.chimeraCore
+      arches: x86_64 aarch64

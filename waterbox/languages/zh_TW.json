@@ -1,0 +1,30 @@
+{
+	"texts": {
+		"common.a_saved_data_file_is_identified": "存檔資料檔案以副檔名辨識,即 .sav。",
+		"error.bios": "BIOS 檔案 %1 遺失,或大小不是 %2 位元組。請提供該檔案,或將 BIOS 設為 off。",
+		"error.no_file": "專案中沒有遊戲檔案。",
+		"error.not_gb": "「%1」不是 Game Boy 或 Game Boy Color 遊戲。請為它選擇 Game Boy Advance。",
+		"error.not_gba": "「%1」不是 Game Boy Advance 遊戲。請為它選擇 Game Boy、Game Boy Color 或 Super Game Boy。",
+		"error.not_loaded": "無法載入 '%1'。",
+		"error.not_read": "無法讀取遊戲「%1」。",
+		"firmware.gb_bios_bin": "Game Boy 開機 ROM",
+		"firmware.gb_bios_bin.about": "Game Boy 的開機 ROM(DMG),256 位元組。它屬於 Nintendo,需由你提供。",
+		"firmware.gba_bios_bin": "Game Boy Advance BIOS",
+		"firmware.gba_bios_bin.about": "Game Boy Advance 的 BIOS,16,384 位元組。它屬於任天堂,需要您自行提供。",
+		"firmware.gbc_bios_bin": "Game Boy Color 開機 ROM",
+		"firmware.gbc_bios_bin.about": "Game Boy Color 的開機 ROM(CGB),2,304 位元組。它屬於 Nintendo,需由你提供。",
+		"firmware.sgb_bios_bin": "Super Game Boy 開機 ROM",
+		"firmware.sgb_bios_bin.about": "Super Game Boy 的開機 ROM,256 位元組。它屬於任天堂,需要您自行提供。",
+		"setting.bios": "BIOS",
+		"setting.bios.about": "「on」以主機自己的啟動程式(Game Boy Advance 的 BIOS 或 Game Boy 的開機 ROM)啟動主機,該程式需要您自行提供。「off」立即開始遊戲,使用 mGBA 自帶的替代品;此時某些時序與真實主機不同。它屬於機器的一部分,因此錄影需要相同的值。",
+		"setting.clockstart": "時鐘起始時間",
+		"setting.clockstart.about": "機器啟動時卡匣時鐘顯示的日期和時間(UTC)。之後它計算機器自身的時間,從不使用電腦的時間。它屬於機器的一部分,因此錄影需要相同的值。",
+		"setting.model": "型號",
+		"setting.model.about": "遊戲執行在哪台主機上:GBA 為 Game Boy Advance,用於 .gba 遊戲;GB 為 Game Boy,GBC 為 Game Boy Color,SGB 為 Super Game Boy(附遊戲邊框),用於 .gb 和 .gbc 遊戲。它屬於機器的一部分,因此錄影需要相同的值。",
+		"slot.game": "遊戲",
+		"slot.game.help": "遊戲:卡匣的內容,用於 Game Boy Advance 的 .gba 檔案,或用於 Game Boy、Game Boy Color 或 Super Game Boy 的 .gb 或 .gbc 檔案。",
+		"slot.savedata": "存檔",
+		"slot.savedata.help": "開始時卡匣的電池備份記憶體:由「模擬器 > 匯出存檔資料...」寫出的檔案,或其他模擬器的 .sav 檔案。該檔案永遠不會被修改。留空則以空記憶體開始。",
+		"suggest.model": "主機是遊戲檔案所要求的那一台:.gba 遊戲用 Game Boy Advance,檔頭說明可在 Game Boy Color 上執行的 Game Boy 遊戲用 Game Boy Color,其餘用 Game Boy。"
+	}
+}

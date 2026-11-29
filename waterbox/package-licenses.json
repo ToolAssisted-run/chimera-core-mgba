@@ -1,0 +1,40 @@
+{
+ "package": "mgba",
+ "effectiveTerms": "MPL-2.0",
+ "commercialUse": "allowed",
+ "note": "The core is mGBA by Vicki Pfau and the mGBA authors, under the Mozilla Public License 2.0 (LICENSE in its repository; licenses/ in this repository holds the text). It carries Blargg's blip_buf, under the GNU LGPL 2.1 or later, and Ben Hoyt's inih, under the BSD 3-clause licence; their source is in mGBA's repository at the commit named. Its Game Boy Advance BIOS stand-in (src/gba/hle-bios.c) is mGBA's own work, under the MPL 2.0. This repository's own files are MIT. The package contains no game, no BIOS and no boot ROM of anyone's.",
+ "components": [
+  {
+   "name": "chimera-core-mgba (integration)",
+   "license": "MIT",
+   "url": "https://github.com/ToolAssisted-run/chimera-core-mgba",
+   "commit": "{selfCommit}",
+   "file": "LICENSE",
+   "sourceUrl": "https://github.com/ToolAssisted-run/chimera-core-mgba/archive/{commit}.tar.gz"
+  },
+  {
+   "name": "mGBA",
+   "license": "MPL-2.0",
+   "url": "https://github.com/mgba-emu/mgba",
+   "commit": "{submodule:extern/mgba}",
+   "file": "licenses/mgba-MPL-2.0.txt",
+   "sourceUrl": "https://github.com/mgba-emu/mgba/archive/{commit}.tar.gz"
+  },
+  {
+   "name": "blip_buf (in mGBA, the sound's resampler)",
+   "license": "LGPL-2.1-or-later",
+   "url": "https://github.com/mgba-emu/mgba",
+   "commit": "{submodule:extern/mgba}",
+   "file": "licenses/blip_buf-LGPL-2.1.txt",
+   "sourceUrl": "https://github.com/mgba-emu/mgba/archive/{commit}.tar.gz"
+  },
+  {
+   "name": "inih (in mGBA, its settings reader)",
+   "license": "BSD-3-Clause",
+   "url": "https://github.com/mgba-emu/mgba",
+   "commit": "{submodule:extern/mgba}",
+   "file": "licenses/inih-BSD-3-Clause.txt",
+   "sourceUrl": "https://github.com/mgba-emu/mgba/archive/{commit}.tar.gz"
+  }
+ ]
+}

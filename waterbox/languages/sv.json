@@ -1,0 +1,30 @@
+{
+	"texts": {
+		"common.a_saved_data_file_is_identified": "en fil med sparad data känns igen på sin ändelse, .sav.",
+		"error.bios": "BIOS-filen %1 saknas eller är inte %2 byte. Ange den, eller ställ BIOS på off.",
+		"error.no_file": "Ingen spelfil finns i projektet.",
+		"error.not_gb": "'%1' är inte ett Game Boy- eller Game Boy Color-spel. Välj Game Boy Advance för det.",
+		"error.not_gba": "'%1' är inte ett Game Boy Advance-spel. Välj Game Boy, Game Boy Color eller Super Game Boy för det.",
+		"error.not_loaded": "'%1' kunde inte läsas in.",
+		"error.not_read": "Spelet '%1' kunde inte läsas.",
+		"firmware.gb_bios_bin": "Game Boy startrom",
+		"firmware.gb_bios_bin.about": "Game Boy:ens startrom (DMG), 256 byte. Det är Nintendos och du måste skaffa det själv.",
+		"firmware.gba_bios_bin": "Game Boy Advance-BIOS",
+		"firmware.gba_bios_bin.about": "Game Boy Advances BIOS, 16 384 byte. Den tillhör Nintendo och du måste själv tillhandahålla den.",
+		"firmware.gbc_bios_bin": "Game Boy Color startrom",
+		"firmware.gbc_bios_bin.about": "Game Boy Color:ens startrom (CGB), 2 304 byte. Det är Nintendos och du måste skaffa det själv.",
+		"firmware.sgb_bios_bin": "Super Game Boys start-ROM",
+		"firmware.sgb_bios_bin.about": "Super Game Boys start-ROM, 256 byte. Den tillhör Nintendo och du måste själv tillhandahålla den.",
+		"setting.bios": "BIOS",
+		"setting.bios.about": "'on' startar konsolen med dess eget startprogram (Game Boy Advances BIOS eller Game Boys start-ROM), som du själv måste tillhandahålla. 'off' startar spelet direkt på mGBA:s egen ersättning; vissa tidsförlopp skiljer sig då från en riktig konsol. Den hör till maskinen, så en inspelning behöver samma värde.",
+		"setting.clockstart": "Klockans starttid",
+		"setting.clockstart.about": "Det datum och klockslag (UTC) som en kassetts klocka visar när maskinen startar. Därefter räknar den maskinens egen tid, aldrig datorns. Den hör till maskinen, så en inspelning behöver samma värde.",
+		"setting.model": "Modell",
+		"setting.model.about": "Vilken konsol spelet körs på: GBA är Game Boy Advance, för .gba-spel; GB är Game Boy, GBC Game Boy Color och SGB Super Game Boy (med spelets ram), för .gb- och .gbc-spel. Den hör till maskinen, så en inspelning behöver samma värde.",
+		"slot.game": "Spel",
+		"slot.game.help": "Spelet: kassettens innehåll, en .gba-fil för Game Boy Advance, eller en .gb- eller .gbc-fil för Game Boy, Game Boy Color eller Super Game Boy.",
+		"slot.savedata": "Sparad data",
+		"slot.savedata.help": "Kassettens batteridrivna minne vid starten: en fil som Emulator > Exportera sparad data... skriver, eller en .sav-fil från en annan emulator. Filen ändras aldrig. Lämna tomt för att börja med tomt minne.",
+		"suggest.model": "Konsolen är den som spelets fil ber om: Game Boy Advance för ett .gba-spel, Game Boy Color för ett Game Boy-spel vars huvud säger att det fungerar på den, och annars Game Boy."
+	}
+}

@@ -1,0 +1,30 @@
+{
+	"texts": {
+		"common.a_saved_data_file_is_identified": "un fișier de date salvate se recunoaște după extensia lui, .sav.",
+		"error.bios": "Fișierul BIOS %1 lipsește sau nu are %2 octeți. Furnizați-l sau setați BIOS la off.",
+		"error.no_file": "Niciun fișier de joc nu este în proiect.",
+		"error.not_gb": "'%1' nu este un joc pentru Game Boy sau Game Boy Color. Alegeți Game Boy Advance pentru el.",
+		"error.not_gba": "'%1' nu este un joc pentru Game Boy Advance. Alegeți Game Boy, Game Boy Color sau Super Game Boy pentru el.",
+		"error.not_loaded": "„%1” nu a putut fi încărcat.",
+		"error.not_read": "Jocul „%1” nu a putut fi citit.",
+		"firmware.gb_bios_bin": "ROM de pornire Game Boy",
+		"firmware.gb_bios_bin.about": "ROM-ul de pornire al Game Boy (DMG), 256 octeți. Este al Nintendo și trebuie să-l furnizezi tu.",
+		"firmware.gba_bios_bin": "BIOS Game Boy Advance",
+		"firmware.gba_bios_bin.about": "BIOS-ul consolei Game Boy Advance, 16.384 de octeți. Aparține Nintendo și trebuie să îl furnizați dumneavoastră.",
+		"firmware.gbc_bios_bin": "ROM de pornire Game Boy Color",
+		"firmware.gbc_bios_bin.about": "ROM-ul de pornire al Game Boy Color (CGB), 2.304 octeți. Este al Nintendo și trebuie să-l furnizezi tu.",
+		"firmware.sgb_bios_bin": "ROM de pornire Super Game Boy",
+		"firmware.sgb_bios_bin.about": "ROM-ul de pornire al Super Game Boy, 256 de octeți. Aparține Nintendo și trebuie să îl furnizați dumneavoastră.",
+		"setting.bios": "BIOS",
+		"setting.bios.about": "'on' pornește consola cu propriul ei program de pornire (BIOS-ul Game Boy Advance sau ROM-ul de pornire al Game Boy), pe care trebuie să îl furnizați. 'off' pornește jocul imediat, cu înlocuitorul propriu al mGBA; unele temporizări diferă atunci de o consolă reală. Face parte din mașină, deci o înregistrare are nevoie de aceeași valoare.",
+		"setting.clockstart": "Pornirea ceasului",
+		"setting.clockstart.about": "Data și ora (UTC) pe care le arată ceasul unui cartuș când pornește mașina. Apoi numără timpul propriu al mașinii, niciodată pe cel al calculatorului. Face parte din mașină, deci o înregistrare are nevoie de aceeași valoare.",
+		"setting.model": "Modelul",
+		"setting.model.about": "Pe ce consolă rulează jocul: GBA este Game Boy Advance, pentru jocurile .gba; GB este Game Boy, GBC Game Boy Color sau SGB Super Game Boy (cu chenarul jocului), pentru jocurile .gb și .gbc. Face parte din mașină, deci o înregistrare are nevoie de aceeași valoare.",
+		"slot.game": "Joc",
+		"slot.game.help": "Jocul: conținutul cartușului, un fișier .gba pentru Game Boy Advance, sau un fișier .gb ori .gbc pentru Game Boy, Game Boy Color sau Super Game Boy.",
+		"slot.savedata": "Date salvate",
+		"slot.savedata.help": "Memoria cu baterie a cartușului la început: un fișier scris de Emulator > Export Save Data..., sau un fișier .sav al altui emulator. Fișierul nu este schimbat niciodată. Lăsați gol pentru a începe cu memoria goală.",
+		"suggest.model": "Consola este cea pe care o cere fișierul jocului: Game Boy Advance pentru un joc .gba, Game Boy Color pentru un joc Game Boy al cărui antet spune că funcționează pe ea, și Game Boy în rest."
+	}
+}

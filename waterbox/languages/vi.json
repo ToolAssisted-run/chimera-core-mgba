@@ -1,0 +1,30 @@
+{
+	"texts": {
+		"common.a_saved_data_file_is_identified": "một tệp dữ liệu lưu được nhận biết qua phần mở rộng của nó, .sav.",
+		"error.bios": "Tệp BIOS %1 bị thiếu hoặc không có kích thước %2 byte. Hãy cung cấp tệp, hoặc đặt BIOS thành off.",
+		"error.no_file": "Không có tệp trò chơi nào trong dự án.",
+		"error.not_gb": "'%1' không phải là trò chơi Game Boy hay Game Boy Color. Hãy chọn Game Boy Advance cho nó.",
+		"error.not_gba": "'%1' không phải là trò chơi Game Boy Advance. Hãy chọn Game Boy, Game Boy Color hoặc Super Game Boy cho nó.",
+		"error.not_loaded": "Không thể tải '%1'.",
+		"error.not_read": "Không đọc được trò chơi '%1'.",
+		"firmware.gb_bios_bin": "ROM khởi động Game Boy",
+		"firmware.gb_bios_bin.about": "ROM khởi động của Game Boy (DMG), 256 byte. Nó thuộc về Nintendo và bạn phải tự cung cấp.",
+		"firmware.gba_bios_bin": "BIOS Game Boy Advance",
+		"firmware.gba_bios_bin.about": "BIOS của Game Boy Advance, 16.384 byte. Nó thuộc về Nintendo và bạn phải tự cung cấp.",
+		"firmware.gbc_bios_bin": "ROM khởi động Game Boy Color",
+		"firmware.gbc_bios_bin.about": "ROM khởi động của Game Boy Color (CGB), 2.304 byte. Nó thuộc về Nintendo và bạn phải tự cung cấp.",
+		"firmware.sgb_bios_bin": "ROM khởi động Super Game Boy",
+		"firmware.sgb_bios_bin.about": "ROM khởi động của Super Game Boy, 256 byte. Nó thuộc về Nintendo và bạn phải tự cung cấp.",
+		"setting.bios": "BIOS",
+		"setting.bios.about": "'on' khởi động máy bằng chương trình khởi động riêng của nó (BIOS của Game Boy Advance, hoặc ROM khởi động của Game Boy), mà bạn phải tự cung cấp. 'off' bắt đầu trò chơi ngay, trên bản thay thế riêng của mGBA; khi đó một số thời gian khác với máy thật. Đây là một phần của máy, nên một bản ghi cần cùng giá trị.",
+		"setting.clockstart": "Thời điểm bắt đầu đồng hồ",
+		"setting.clockstart.about": "Ngày giờ (UTC) mà đồng hồ của băng trò chơi hiển thị khi máy khởi động. Sau đó nó đếm thời gian của chính máy, không bao giờ là của máy tính. Đây là một phần của máy, nên một bản ghi cần cùng giá trị.",
+		"setting.model": "Model",
+		"setting.model.about": "Máy chơi mà trò chơi chạy trên đó: GBA là Game Boy Advance, cho trò chơi .gba; GB là Game Boy, GBC là Game Boy Color hoặc SGB là Super Game Boy (có khung của trò chơi), cho trò chơi .gb và .gbc. Đây là một phần của máy, nên một bản ghi cần cùng giá trị.",
+		"slot.game": "Trò chơi",
+		"slot.game.help": "Trò chơi: nội dung của băng trò chơi, một tệp .gba cho Game Boy Advance, hoặc một tệp .gb hay .gbc cho Game Boy, Game Boy Color hoặc Super Game Boy.",
+		"slot.savedata": "Dữ liệu đã lưu",
+		"slot.savedata.help": "Bộ nhớ có pin của băng trò chơi lúc bắt đầu: một tệp do Emulator > Export Save Data... ghi, hoặc một tệp .sav của trình giả lập khác. Tệp không bao giờ bị thay đổi. Để trống để bắt đầu với bộ nhớ trống.",
+		"suggest.model": "Máy chơi là máy mà tệp trò chơi yêu cầu: Game Boy Advance cho trò chơi .gba, Game Boy Color cho trò chơi Game Boy có phần đầu ghi rằng nó chạy được trên đó, và Game Boy cho các trường hợp khác."
+	}
+}

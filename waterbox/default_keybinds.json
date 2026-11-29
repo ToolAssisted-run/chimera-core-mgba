@@ -1,0 +1,64 @@
+{
+  "_comment": [
+    "P1's buttons are on the arrow keys, with B on Z, A on X, L on A, R on S, Select on Tab and Start on Return. Power ships unbound.",
+    "They are also on the first game controller: the directional pad and the left stick are the arrows, A is A, B is X, L and R are the shoulder buttons, Select is Back and Start is Start.",
+    "A cartridge's tilt sensor follows the first game controller's right stick, and a gyro sensor its right stick's left and right. The solar sensor's light level ships unbound."
+  ],
+  "AllTrollers": {
+    "Game Boy Advance Controls": {
+      "P1 Up": "Up, J1 POV0U, X1 DpadUp, X1 LStickUp",
+      "P1 Down": "Down, J1 POV0D, X1 DpadDown, X1 LStickDown",
+      "P1 Left": "Left, J1 POV0L, X1 DpadLeft, X1 LStickLeft",
+      "P1 Right": "Right, J1 POV0R, X1 DpadRight, X1 LStickRight",
+      "P1 Start": "Enter, J1 B10, X1 Start",
+      "P1 Select": "Tab, J1 B9, X1 Back",
+      "P1 B": "Z, J1 B1, X1 X",
+      "P1 A": "X, J1 B2, X1 A",
+      "P1 L": "A, J1 B5, X1 LeftShoulder",
+      "P1 R": "S, J1 B6, X1 RightShoulder",
+      "Power": ""
+    },
+    "Game Boy Controls": {
+      "P1 Up": "Up, J1 POV0U, X1 DpadUp, X1 LStickUp",
+      "P1 Down": "Down, J1 POV0D, X1 DpadDown, X1 LStickDown",
+      "P1 Left": "Left, J1 POV0L, X1 DpadLeft, X1 LStickLeft",
+      "P1 Right": "Right, J1 POV0R, X1 DpadRight, X1 LStickRight",
+      "P1 Start": "Enter, J1 B10, X1 Start",
+      "P1 Select": "Tab, J1 B9, X1 Back",
+      "P1 B": "Z, J1 B1, X1 X",
+      "P1 A": "X, J1 B2, X1 A",
+      "Power": ""
+    }
+  },
+  "AllTrollersAnalog": {
+    "Game Boy Advance Controls": {
+      "P1 Tilt X": {
+        "Value": "X1 RightThumbX Axis",
+        "Mult": 1.0,
+        "Deadzone": 0.0
+      },
+      "P1 Tilt Y": {
+        "Value": "X1 RightThumbY Axis",
+        "Mult": 1.0,
+        "Deadzone": 0.0
+      },
+      "P1 Gyro Z": {
+        "Value": "X1 RightThumbX Axis",
+        "Mult": 1.0,
+        "Deadzone": 0.0
+      }
+    },
+    "Game Boy Controls": {
+      "P1 Tilt X": {
+        "Value": "X1 RightThumbX Axis",
+        "Mult": 1.0,
+        "Deadzone": 0.0
+      },
+      "P1 Tilt Y": {
+        "Value": "X1 RightThumbY Axis",
+        "Mult": 1.0,
+        "Deadzone": 0.0
+      }
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+	"texts": {
+		"common.a_saved_data_file_is_identified": "een bestand met opgeslagen gegevens wordt herkend aan zijn extensie, .sav.",
+		"error.bios": "Het BIOS-bestand %1 ontbreekt of is niet %2 bytes. Geef het op, of zet BIOS op off.",
+		"error.no_file": "Er staat geen spelbestand in het project.",
+		"error.not_gb": "'%1' is geen Game Boy- of Game Boy Color-spel. Kies er de Game Boy Advance voor.",
+		"error.not_gba": "'%1' is geen Game Boy Advance-spel. Kies er de Game Boy, Game Boy Color of Super Game Boy voor.",
+		"error.not_loaded": "'%1' kon niet worden geladen.",
+		"error.not_read": "Het spel '%1' kon niet worden gelezen.",
+		"firmware.gb_bios_bin": "Opstart-ROM van de Game Boy",
+		"firmware.gb_bios_bin.about": "De opstart-ROM van de Game Boy (DMG), 256 bytes. Hij is van Nintendo en jij moet hem aanleveren.",
+		"firmware.gba_bios_bin": "Game Boy Advance-BIOS",
+		"firmware.gba_bios_bin.about": "Het BIOS van de Game Boy Advance, 16.384 bytes. Het is van Nintendo en u moet het zelf aanleveren.",
+		"firmware.gbc_bios_bin": "Opstart-ROM van de Game Boy Color",
+		"firmware.gbc_bios_bin.about": "De opstart-ROM van de Game Boy Color (CGB), 2.304 bytes. Hij is van Nintendo en jij moet hem aanleveren.",
+		"firmware.sgb_bios_bin": "Super Game Boy-boot-ROM",
+		"firmware.sgb_bios_bin.about": "De opstart-ROM van de Super Game Boy, 256 bytes. Die is van Nintendo en u moet hem zelf aanleveren.",
+		"setting.bios": "BIOS",
+		"setting.bios.about": "'on' start de console met zijn eigen opstartprogramma (het BIOS van de Game Boy Advance of de opstart-ROM van de Game Boy), dat u zelf moet aanleveren. 'off' start het spel meteen, op de eigen vervanging van mGBA; sommige timings wijken dan af van een echte console. Het hoort bij de machine, dus een movie heeft dezelfde waarde nodig.",
+		"setting.clockstart": "Starttijd van de klok",
+		"setting.clockstart.about": "De datum en tijd (UTC) die de klok van een cartridge toont als de machine start. Daarna telt hij de eigen tijd van de machine, nooit die van de computer. Het hoort bij de machine, dus een movie heeft dezelfde waarde nodig.",
+		"setting.model": "Model",
+		"setting.model.about": "Op welke console het spel draait: GBA de Game Boy Advance, voor .gba-spellen; GB de Game Boy, GBC de Game Boy Color of SGB de Super Game Boy (met de rand van het spel), voor .gb- en .gbc-spellen. Het hoort bij de machine, dus een movie heeft dezelfde waarde nodig.",
+		"slot.game": "Spel",
+		"slot.game.help": "Het spel: de inhoud van de cartridge, een .gba-bestand voor de Game Boy Advance, of een .gb- of .gbc-bestand voor de Game Boy, de Game Boy Color of de Super Game Boy.",
+		"slot.savedata": "Opgeslagen gegevens",
+		"slot.savedata.help": "Het batterijgevoede geheugen van de cartridge bij de start: een bestand zoals Emulator > Export Save Data... het schrijft, of een .sav-bestand van een andere emulator. Het bestand wordt nooit gewijzigd. Laat dit leeg om met leeg geheugen te beginnen.",
+		"suggest.model": "De console is de console waar het bestand van het spel om vraagt: de Game Boy Advance voor een .gba-spel, de Game Boy Color voor een Game Boy-spel waarvan de header zegt dat het erop werkt, en anders de Game Boy."
+	}
+}

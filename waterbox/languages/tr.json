@@ -1,0 +1,30 @@
+{
+	"texts": {
+		"common.a_saved_data_file_is_identified": "Bir kayıtlı veri dosyası uzantısıyla tanınır: .sav.",
+		"error.bios": "%1 BIOS dosyası yok ya da %2 bayt değil. Dosyayı verin veya BIOS'u off yapın.",
+		"error.no_file": "Projede oyun dosyası yok.",
+		"error.not_gb": "'%1' bir Game Boy veya Game Boy Color oyunu değil. Bunun için Game Boy Advance'i seçin.",
+		"error.not_gba": "'%1' bir Game Boy Advance oyunu değil. Bunun için Game Boy, Game Boy Color veya Super Game Boy'u seçin.",
+		"error.not_loaded": "'%1' yüklenemedi.",
+		"error.not_read": "'%1' oyunu okunamadı.",
+		"firmware.gb_bios_bin": "Game Boy açılış ROM'u",
+		"firmware.gb_bios_bin.about": "Game Boy'un açılış ROM'u (DMG), 256 bayt. Nintendo'ya aittir ve sizin sağlamanız gerekir.",
+		"firmware.gba_bios_bin": "Game Boy Advance BIOS'u",
+		"firmware.gba_bios_bin.about": "Game Boy Advance'in BIOS'u, 16.384 bayt. Nintendo'ya aittir ve sizin sağlamanız gerekir.",
+		"firmware.gbc_bios_bin": "Game Boy Color açılış ROM'u",
+		"firmware.gbc_bios_bin.about": "Game Boy Color'ın açılış ROM'u (CGB), 2.304 bayt. Nintendo'ya aittir ve sizin sağlamanız gerekir.",
+		"firmware.sgb_bios_bin": "Super Game Boy önyükleme ROM'u",
+		"firmware.sgb_bios_bin.about": "Super Game Boy'un önyükleme ROM'u, 256 bayt. Nintendo'ya aittir ve sizin sağlamanız gerekir.",
+		"setting.bios": "BIOS",
+		"setting.bios.about": "'on', konsolu kendi başlatma programıyla (Game Boy Advance'in BIOS'u veya Game Boy'un önyükleme ROM'u) başlatır; bunu sizin sağlamanız gerekir. 'off', oyunu hemen mGBA'nın kendi yedeğiyle başlatır; o zaman bazı zamanlamalar gerçek bir konsoldan farklıdır. Makinenin bir parçasıdır, bu yüzden bir film aynı değeri ister.",
+		"setting.clockstart": "Saat başlangıcı",
+		"setting.clockstart.about": "Makine başladığında bir kartuşun saatinin gösterdiği tarih ve saat (UTC). Sonra bilgisayarın değil, makinenin kendi zamanını sayar. Makinenin bir parçasıdır, bu yüzden bir film aynı değeri ister.",
+		"setting.model": "Model",
+		"setting.model.about": "Oyunun çalıştığı konsol: GBA, .gba oyunları için Game Boy Advance; GB Game Boy, GBC Game Boy Color veya SGB Super Game Boy (oyunun çerçevesiyle), .gb ve .gbc oyunları için. Makinenin bir parçasıdır, bu yüzden bir film aynı değeri ister.",
+		"slot.game": "Oyun",
+		"slot.game.help": "Oyun: kartuşun içeriği; Game Boy Advance için bir .gba dosyası ya da Game Boy, Game Boy Color veya Super Game Boy için bir .gb veya .gbc dosyası.",
+		"slot.savedata": "Kayıtlı veri",
+		"slot.savedata.help": "Kartuşun pille korunan belleğinin başlangıçtaki hali: Emulator > Export Save Data... ile yazılan bir dosya ya da başka bir emülatörün .sav dosyası. Dosya hiçbir zaman değiştirilmez. Boş bellekle başlamak için boş bırakın.",
+		"suggest.model": "Konsol, oyun dosyasının istediğidir: bir .gba oyunu için Game Boy Advance, başlığı onda çalıştığını söyleyen bir Game Boy oyunu için Game Boy Color, diğer durumlarda Game Boy."
+	}
+}

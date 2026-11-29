@@ -1,0 +1,30 @@
+{
+	"texts": {
+		"common.a_saved_data_file_is_identified": "存档数据文件通过其扩展名 .sav 识别。",
+		"error.bios": "BIOS 文件 %1 缺失，或大小不是 %2 字节。请提供该文件，或将 BIOS 设为 off。",
+		"error.no_file": "项目中没有游戏文件。",
+		"error.not_gb": "“%1”不是 Game Boy 或 Game Boy Color 游戏。请为它选择 Game Boy Advance。",
+		"error.not_gba": "“%1”不是 Game Boy Advance 游戏。请为它选择 Game Boy、Game Boy Color 或 Super Game Boy。",
+		"error.not_loaded": "无法加载 '%1'。",
+		"error.not_read": "无法读取游戏“%1”。",
+		"firmware.gb_bios_bin": "游戏男孩启动 ROM",
+		"firmware.gb_bios_bin.about": "游戏男孩的启动 ROM（DMG），256 字节。它属于任天堂，需要由您自行提供。",
+		"firmware.gba_bios_bin": "Game Boy Advance BIOS",
+		"firmware.gba_bios_bin.about": "Game Boy Advance 的 BIOS，16,384 字节。它属于任天堂，需要你自行提供。",
+		"firmware.gbc_bios_bin": "游戏男孩彩色版启动 ROM",
+		"firmware.gbc_bios_bin.about": "游戏男孩彩色版的启动 ROM（CGB），2,304 字节。它属于任天堂，需要由您自行提供。",
+		"firmware.sgb_bios_bin": "Super Game Boy 启动 ROM",
+		"firmware.sgb_bios_bin.about": "Super Game Boy 的启动 ROM，256 字节。它属于任天堂，需要你自行提供。",
+		"setting.bios": "BIOS",
+		"setting.bios.about": "“on”用主机自己的启动程序（Game Boy Advance 的 BIOS 或 Game Boy 的启动 ROM）启动主机，该程序需要你自行提供。“off”立即开始游戏，使用 mGBA 自带的替代品；此时某些时序与真实主机不同。它属于机型的一部分，因此录像需要相同的值。",
+		"setting.clockstart": "时钟起始时间",
+		"setting.clockstart.about": "机器启动时卡带时钟显示的日期和时间（UTC）。之后它计算机器自身的时间，从不使用电脑的时间。它属于机型的一部分，因此录像需要相同的值。",
+		"setting.model": "机型",
+		"setting.model.about": "游戏运行在哪台主机上：GBA 为 Game Boy Advance，用于 .gba 游戏；GB 为 Game Boy，GBC 为 Game Boy Color，SGB 为 Super Game Boy（带游戏边框），用于 .gb 和 .gbc 游戏。它属于机型的一部分，因此录像需要相同的值。",
+		"slot.game": "游戏",
+		"slot.game.help": "游戏：卡带的内容，用于 Game Boy Advance 的 .gba 文件，或用于 Game Boy、Game Boy Color 或 Super Game Boy 的 .gb 或 .gbc 文件。",
+		"slot.savedata": "存档数据",
+		"slot.savedata.help": "开始时卡带的电池供电存储器：由“模拟器 > 导出存档数据...”写出的文件，或其他模拟器的 .sav 文件。该文件永远不会被修改。留空则以空存储器开始。",
+		"suggest.model": "主机是游戏文件所要求的那一台：.gba 游戏用 Game Boy Advance，文件头说明可在 Game Boy Color 上运行的 Game Boy 游戏用 Game Boy Color，其余用 Game Boy。"
+	}
+}

@@ -1,0 +1,30 @@
+{
+	"texts": {
+		"common.a_saved_data_file_is_identified": "un fichier de données de sauvegarde est reconnu à son extension, .sav.",
+		"error.bios": "Le fichier BIOS %1 est absent ou ne fait pas %2 octets. Fournissez-le, ou réglez BIOS sur off.",
+		"error.no_file": "Aucun fichier de jeu n'est dans le projet.",
+		"error.not_gb": "'%1' n'est pas un jeu Game Boy ni Game Boy Color. Choisissez la Game Boy Advance pour lui.",
+		"error.not_gba": "'%1' n'est pas un jeu Game Boy Advance. Choisissez la Game Boy, la Game Boy Color ou le Super Game Boy pour lui.",
+		"error.not_loaded": "« %1 » n'a pas pu être chargé.",
+		"error.not_read": "Le jeu '%1' n'a pas pu être lu.",
+		"firmware.gb_bios_bin": "Boot ROM de la Game Boy",
+		"firmware.gb_bios_bin.about": "La boot ROM de la Game Boy (DMG), 256 octets. Elle appartient à Nintendo : c'est à vous de la fournir.",
+		"firmware.gba_bios_bin": "BIOS Game Boy Advance",
+		"firmware.gba_bios_bin.about": "Le BIOS de la Game Boy Advance, 16 384 octets. Il appartient à Nintendo et vous devez le fournir.",
+		"firmware.gbc_bios_bin": "Boot ROM de la Game Boy Color",
+		"firmware.gbc_bios_bin.about": "La boot ROM de la Game Boy Color (CGB), 2 304 octets. Elle appartient à Nintendo : c'est à vous de la fournir.",
+		"firmware.sgb_bios_bin": "ROM de démarrage du Super Game Boy",
+		"firmware.sgb_bios_bin.about": "La ROM de démarrage du Super Game Boy, 256 octets. Elle appartient à Nintendo et vous devez la fournir.",
+		"setting.bios": "BIOS",
+		"setting.bios.about": "'on' démarre la console avec son propre programme de démarrage (le BIOS de la Game Boy Advance, ou la ROM de démarrage de la Game Boy), que vous devez fournir. 'off' lance le jeu tout de suite, sur le remplaçant propre à mGBA ; certains timings diffèrent alors d'une vraie console. Il fait partie de la machine : un film a besoin de la même valeur.",
+		"setting.clockstart": "Départ de l'horloge",
+		"setting.clockstart.about": "La date et l'heure (UTC) qu'affiche l'horloge d'une cartouche au démarrage de la machine. Elle compte ensuite le temps propre de la machine, jamais celui de l'ordinateur. Il fait partie de la machine : un film a besoin de la même valeur.",
+		"setting.model": "Modèle",
+		"setting.model.about": "La console sur laquelle tourne le jeu : GBA la Game Boy Advance, pour les jeux .gba ; GB la Game Boy, GBC la Game Boy Color ou SGB le Super Game Boy (avec le cadre du jeu), pour les jeux .gb et .gbc. Il fait partie de la machine : un film a besoin de la même valeur.",
+		"slot.game": "Jeu",
+		"slot.game.help": "Le jeu : le contenu de la cartouche, un fichier .gba pour la Game Boy Advance, ou un fichier .gb ou .gbc pour la Game Boy, la Game Boy Color ou le Super Game Boy.",
+		"slot.savedata": "Données sauvegardées",
+		"slot.savedata.help": "La mémoire sauvegardée par pile de la cartouche au départ : un fichier tel qu'Émulateur > Exporter les données de sauvegarde... l'écrit, ou un fichier .sav d'un autre émulateur. Le fichier n'est jamais modifié. Laissez vide pour commencer avec une mémoire vide.",
+		"suggest.model": "La console est celle que demande le fichier du jeu : la Game Boy Advance pour un jeu .gba, la Game Boy Color pour un jeu Game Boy dont l'en-tête dit qu'il fonctionne dessus, et la Game Boy sinon."
+	}
+}

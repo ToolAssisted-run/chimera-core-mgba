@@ -1,0 +1,30 @@
+{
+	"texts": {
+		"common.a_saved_data_file_is_identified": "en fil med lagrede data kjennes igjen på filendelsen, .sav.",
+		"error.bios": "BIOS-filen %1 mangler eller er ikke %2 byte. Oppgi den, eller sett BIOS til off.",
+		"error.no_file": "Ingen spillfil er i prosjektet.",
+		"error.not_gb": "'%1' er ikke et Game Boy- eller Game Boy Color-spill. Velg Game Boy Advance for det.",
+		"error.not_gba": "'%1' er ikke et Game Boy Advance-spill. Velg Game Boy, Game Boy Color eller Super Game Boy for det.",
+		"error.not_loaded": "«%1» kunne ikke lastes.",
+		"error.not_read": "Spillet '%1' kunne ikke leses.",
+		"firmware.gb_bios_bin": "Game Boy oppstarts-ROM",
+		"firmware.gb_bios_bin.about": "Game Boys oppstarts-ROM (DMG), 256 byte. Den er Nintendos, og du må skaffe den selv.",
+		"firmware.gba_bios_bin": "Game Boy Advance BIOS",
+		"firmware.gba_bios_bin.about": "Game Boy Advances BIOS, 16 384 byte. Den tilhører Nintendo, og du må skaffe den selv.",
+		"firmware.gbc_bios_bin": "Game Boy Color oppstarts-ROM",
+		"firmware.gbc_bios_bin.about": "Game Boy Colors oppstarts-ROM (CGB), 2 304 byte. Den er Nintendos, og du må skaffe den selv.",
+		"firmware.sgb_bios_bin": "Super Game Boys oppstarts-ROM",
+		"firmware.sgb_bios_bin.about": "Super Game Boys oppstarts-ROM, 256 byte. Den tilhører Nintendo, og du må skaffe den selv.",
+		"setting.bios": "BIOS",
+		"setting.bios.about": "'on' starter konsollen med dens eget oppstartsprogram (Game Boy Advances BIOS eller Game Boys oppstarts-ROM), som du må skaffe selv. 'off' starter spillet med en gang på den egne erstatningen til mGBA; noen tidsforløp avviker da fra en ekte konsoll. Den hører til maskinen, så en filmfil trenger samme verdi.",
+		"setting.clockstart": "Klokkens starttid",
+		"setting.clockstart.about": "Datoen og klokkeslettet (UTC) en kassetts klokke viser når maskinen starter. Deretter teller den maskinens egen tid, aldri datamaskinens. Den hører til maskinen, så en filmfil trenger samme verdi.",
+		"setting.model": "Modell",
+		"setting.model.about": "Hvilken konsoll spillet kjører på: GBA er Game Boy Advance, for .gba-spill; GB er Game Boy, GBC Game Boy Color og SGB Super Game Boy (med spillets ramme), for .gb- og .gbc-spill. Den hører til maskinen, så en filmfil trenger samme verdi.",
+		"slot.game": "Spill",
+		"slot.game.help": "Spillet: kassettens innhold, en .gba-fil for Game Boy Advance, eller en .gb- eller .gbc-fil for Game Boy, Game Boy Color eller Super Game Boy.",
+		"slot.savedata": "Lagrede data",
+		"slot.savedata.help": "Kassettens batteridrevne minne ved start: en fil som Emulator > Eksporter lagrede data... skriver, eller en .sav-fil fra en annen emulator. Filen endres aldri. La feltet stå tomt for å starte med tomt minne.",
+		"suggest.model": "Konsollen er den spillets fil ber om: Game Boy Advance for et .gba-spill, Game Boy Color for et Game Boy-spill der toppteksten sier at det virker på den, og ellers Game Boy."
+	}
+}

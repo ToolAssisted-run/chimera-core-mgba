@@ -1,0 +1,30 @@
+{
+	"texts": {
+		"common.a_saved_data_file_is_identified": "file data tersimpan dikenali dari ekstensinya, .sav.",
+		"error.bios": "Berkas BIOS %1 tidak ada atau ukurannya bukan %2 bita. Berikan berkasnya, atau atur BIOS ke off.",
+		"error.no_file": "Tidak ada file game dalam proyek.",
+		"error.not_gb": "'%1' bukan permainan Game Boy atau Game Boy Color. Pilih Game Boy Advance untuknya.",
+		"error.not_gba": "'%1' bukan permainan Game Boy Advance. Pilih Game Boy, Game Boy Color, atau Super Game Boy untuknya.",
+		"error.not_loaded": "'%1' tidak dapat dimuat.",
+		"error.not_read": "Game '%1' tidak dapat dibaca.",
+		"firmware.gb_bios_bin": "ROM boot Game Boy",
+		"firmware.gb_bios_bin.about": "ROM boot Game Boy (DMG), 256 byte. Ini milik Nintendo dan Anda yang harus menyediakannya.",
+		"firmware.gba_bios_bin": "BIOS Game Boy Advance",
+		"firmware.gba_bios_bin.about": "BIOS Game Boy Advance, 16.384 bita. Ini milik Nintendo dan Anda harus menyediakannya sendiri.",
+		"firmware.gbc_bios_bin": "ROM boot Game Boy Color",
+		"firmware.gbc_bios_bin.about": "ROM boot Game Boy Color (CGB), 2.304 byte. Ini milik Nintendo dan Anda yang harus menyediakannya.",
+		"firmware.sgb_bios_bin": "ROM boot Super Game Boy",
+		"firmware.sgb_bios_bin.about": "ROM boot Super Game Boy, 256 bita. Ini milik Nintendo dan Anda harus menyediakannya sendiri.",
+		"setting.bios": "BIOS",
+		"setting.bios.about": "'on' menyalakan konsol dengan program awalnya sendiri (BIOS Game Boy Advance, atau ROM boot Game Boy), yang harus Anda sediakan. 'off' langsung memulai permainan dengan pengganti milik mGBA sendiri; beberapa pengaturan waktu lalu berbeda dari konsol asli. Ini bagian dari mesin, sehingga rekaman membutuhkan nilai yang sama.",
+		"setting.clockstart": "Waktu awal jam",
+		"setting.clockstart.about": "Tanggal dan waktu (UTC) yang ditunjukkan jam kartrid saat mesin dinyalakan. Setelah itu jam menghitung waktu mesin itu sendiri, tidak pernah waktu komputer. Ini bagian dari mesin, sehingga rekaman membutuhkan nilai yang sama.",
+		"setting.model": "Model",
+		"setting.model.about": "Konsol tempat permainan berjalan: GBA adalah Game Boy Advance, untuk permainan .gba; GB adalah Game Boy, GBC Game Boy Color, atau SGB Super Game Boy (dengan bingkai permainan), untuk permainan .gb dan .gbc. Ini bagian dari mesin, sehingga rekaman membutuhkan nilai yang sama.",
+		"slot.game": "Game",
+		"slot.game.help": "Permainan: isi kartrid, berkas .gba untuk Game Boy Advance, atau berkas .gb atau .gbc untuk Game Boy, Game Boy Color, atau Super Game Boy.",
+		"slot.savedata": "Data tersimpan",
+		"slot.savedata.help": "Memori kartrid yang ditopang baterai di awal: berkas yang ditulis Emulator > Ekspor Data Simpanan..., atau berkas .sav dari emulator lain. Berkas itu tidak pernah diubah. Biarkan kosong untuk memulai dengan memori kosong.",
+		"suggest.model": "Konsolnya adalah yang diminta berkas permainan: Game Boy Advance untuk permainan .gba, Game Boy Color untuk permainan Game Boy yang header-nya menyatakan dapat berjalan di sana, dan Game Boy untuk lainnya."
+	}
+}

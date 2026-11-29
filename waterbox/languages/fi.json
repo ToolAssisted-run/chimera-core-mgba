@@ -1,0 +1,30 @@
+{
+	"texts": {
+		"common.a_saved_data_file_is_identified": "tallennustiedosto tunnistetaan päätteestään, .sav.",
+		"error.bios": "BIOS-tiedosto %1 puuttuu tai sen koko ei ole %2 tavua. Anna se, tai aseta BIOS arvoon off.",
+		"error.no_file": "Projektissa ei ole pelitiedostoa.",
+		"error.not_gb": "'%1' ei ole Game Boy- tai Game Boy Color -peli. Valitse sille Game Boy Advance.",
+		"error.not_gba": "'%1' ei ole Game Boy Advance -peli. Valitse sille Game Boy, Game Boy Color tai Super Game Boy.",
+		"error.not_loaded": "'%1' ei voitu ladata.",
+		"error.not_read": "Peliä '%1' ei voitu lukea.",
+		"firmware.gb_bios_bin": "Game Boyn käynnistys-ROM",
+		"firmware.gb_bios_bin.about": "Game Boyn käynnistys-ROM (DMG), 256 tavua. Se on Nintendon, ja sinun on annettava se itse.",
+		"firmware.gba_bios_bin": "Game Boy Advance BIOS",
+		"firmware.gba_bios_bin.about": "Game Boy Advancen BIOS, 16 384 tavua. Se on Nintendon, ja sinun on hankittava se itse.",
+		"firmware.gbc_bios_bin": "Game Boy Colorin käynnistys-ROM",
+		"firmware.gbc_bios_bin.about": "Game Boy Colorin käynnistys-ROM (CGB), 2 304 tavua. Se on Nintendon, ja sinun on annettava se itse.",
+		"firmware.sgb_bios_bin": "Super Game Boyn käynnistys-ROM",
+		"firmware.sgb_bios_bin.about": "Super Game Boyn käynnistys-ROM, 256 tavua. Se on Nintendon, ja sinun on hankittava se itse.",
+		"setting.bios": "BIOS",
+		"setting.bios.about": "'on' käynnistää konsolin sen omalla käynnistysohjelmalla (Game Boy Advancen BIOS tai Game Boyn käynnistys-ROM), joka sinun on hankittava. 'off' aloittaa pelin heti mGBA:n omalla korvikkeella; jotkin ajoitukset eroavat silloin oikeasta konsolista. Tämä kuuluu koneeseen, joten tallenne tarvitsee saman arvon.",
+		"setting.clockstart": "Kellon aloitusaika",
+		"setting.clockstart.about": "Päivämäärä ja kellonaika (UTC), jonka pelikasetin kello näyttää koneen käynnistyessä. Sen jälkeen se laskee koneen omaa aikaa, ei koskaan tietokoneen. Tämä kuuluu koneeseen, joten tallenne tarvitsee saman arvon.",
+		"setting.model": "Malli",
+		"setting.model.about": "Millä konsolilla peli toimii: GBA on Game Boy Advance .gba-peleille; GB on Game Boy, GBC Game Boy Color ja SGB Super Game Boy (pelin kehyksen kanssa) .gb- ja .gbc-peleille. Tämä kuuluu koneeseen, joten tallenne tarvitsee saman arvon.",
+		"slot.game": "Peli",
+		"slot.game.help": "Peli: pelikasetin sisältö, .gba-tiedosto Game Boy Advancelle tai .gb- tai .gbc-tiedosto Game Boylle, Game Boy Colorille tai Super Game Boylle.",
+		"slot.savedata": "Tallennetut tiedot",
+		"slot.savedata.help": "Pelikasetin paristovarmennettu muisti alussa: tiedosto, jonka Emulaattori > Vie tallennustiedot... kirjoittaa, tai toisen emulaattorin .sav-tiedosto. Tiedostoa ei koskaan muuteta. Jätä tyhjäksi, jos haluat aloittaa tyhjällä muistilla.",
+		"suggest.model": "Konsoli on se, jota pelin tiedosto pyytää: Game Boy Advance .gba-pelille, Game Boy Color Game Boy -pelille, jonka otsake kertoo sen toimivan siinä, ja muuten Game Boy."
+	}
+}

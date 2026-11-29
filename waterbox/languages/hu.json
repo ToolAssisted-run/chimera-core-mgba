@@ -1,0 +1,30 @@
+{
+	"texts": {
+		"common.a_saved_data_file_is_identified": "a mentési adatfájlt a kiterjesztése azonosítja: .sav.",
+		"error.bios": "A(z) %1 BIOS-fájl hiányzik, vagy nem %2 bájt. Adja meg, vagy állítsa a BIOS-t off értékre.",
+		"error.no_file": "A projektben nincs játékfájl.",
+		"error.not_gb": "A(z) '%1' nem Game Boy vagy Game Boy Color játék. Válassza hozzá a Game Boy Advance-t.",
+		"error.not_gba": "A(z) '%1' nem Game Boy Advance játék. Válassza hozzá a Game Boyt, a Game Boy Colort vagy a Super Game Boyt.",
+		"error.not_loaded": "A(z) „%1” nem tölthető be.",
+		"error.not_read": "A(z) „%1” játék nem olvasható.",
+		"firmware.gb_bios_bin": "Game Boy indító ROM",
+		"firmware.gb_bios_bin.about": "A Game Boy indító ROM-ja (DMG), 256 bájt. A Nintendóé, neked kell megadni.",
+		"firmware.gba_bios_bin": "Game Boy Advance BIOS",
+		"firmware.gba_bios_bin.about": "A Game Boy Advance BIOS-a, 16 384 bájt. A Nintendóé, Önnek kell biztosítania.",
+		"firmware.gbc_bios_bin": "Game Boy Color indító ROM",
+		"firmware.gbc_bios_bin.about": "A Game Boy Color indító ROM-ja (CGB), 2304 bájt. A Nintendóé, neked kell megadni.",
+		"firmware.sgb_bios_bin": "Super Game Boy rendszerindító ROM",
+		"firmware.sgb_bios_bin.about": "A Super Game Boy rendszerindító ROM-ja, 256 bájt. A Nintendóé, Önnek kell biztosítania.",
+		"setting.bios": "BIOS",
+		"setting.bios.about": "Az 'on' a konzolt a saját indítóprogramjával indítja (a Game Boy Advance BIOS-ával vagy a Game Boy rendszerindító ROM-jával), amelyet Önnek kell biztosítania. Az 'off' azonnal elindítja a játékot az mGBA saját helyettesítőjével; ekkor egyes időzítések eltérnek egy valódi konzolétól. A gép része, ezért a felvételhez ugyanez az érték kell.",
+		"setting.clockstart": "Óra kezdőideje",
+		"setting.clockstart.about": "A dátum és az idő (UTC), amelyet egy kazetta órája a gép indulásakor mutat. Ezután a gép saját idejét számolja, sosem a számítógépét. A gép része, ezért a felvételhez ugyanez az érték kell.",
+		"setting.model": "Típus",
+		"setting.model.about": "Melyik konzolon fut a játék: GBA a Game Boy Advance a .gba játékokhoz; GB a Game Boy, GBC a Game Boy Color vagy SGB a Super Game Boy (a játék keretével) a .gb és .gbc játékokhoz. A gép része, ezért a felvételhez ugyanez az érték kell.",
+		"slot.game": "Játék",
+		"slot.game.help": "A játék: a kazetta tartalma, .gba fájl a Game Boy Advance-hoz, vagy .gb vagy .gbc fájl a Game Boyhoz, a Game Boy Colorhoz vagy a Super Game Boyhoz.",
+		"slot.savedata": "Mentett adatok",
+		"slot.savedata.help": "A kazetta elemes memóriája az induláskor: egy fájl, amelyet az Emulátor > Mentési adatok exportálása... ír, vagy egy másik emulátor .sav fájlja. A fájl sosem változik. Hagyja üresen, ha üres memóriával akar kezdeni.",
+		"suggest.model": "A konzol az, amelyet a játék fájlja kér: Game Boy Advance egy .gba játékhoz, Game Boy Color egy olyan Game Boy játékhoz, amelynek fejléce szerint azon is működik, egyébként Game Boy."
+	}
+}

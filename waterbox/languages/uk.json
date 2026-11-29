@@ -1,0 +1,30 @@
+{
+	"texts": {
+		"common.a_saved_data_file_is_identified": "файл збережених даних визначається за розширенням, .sav.",
+		"error.bios": "Файл BIOS %1 відсутній або має розмір не %2 байт. Вкажіть його або встановіть BIOS в off.",
+		"error.no_file": "У проєкті немає файлу гри.",
+		"error.not_gb": "'%1' не є грою для Game Boy або Game Boy Color. Виберіть для неї Game Boy Advance.",
+		"error.not_gba": "'%1' не є грою для Game Boy Advance. Виберіть для неї Game Boy, Game Boy Color або Super Game Boy.",
+		"error.not_loaded": "Не вдалося завантажити «%1».",
+		"error.not_read": "Гру '%1' не вдалося прочитати.",
+		"firmware.gb_bios_bin": "ROM завантаження Game Boy",
+		"firmware.gb_bios_bin.about": "ROM завантаження Game Boy (DMG), 256 байтів. Він належить Nintendo, і його треба надати вам.",
+		"firmware.gba_bios_bin": "BIOS Game Boy Advance",
+		"firmware.gba_bios_bin.about": "BIOS Game Boy Advance, 16 384 байти. Він належить Nintendo, і надати його потрібно самостійно.",
+		"firmware.gbc_bios_bin": "ROM завантаження Game Boy Color",
+		"firmware.gbc_bios_bin.about": "ROM завантаження Game Boy Color (CGB), 2 304 байти. Він належить Nintendo, і його треба надати вам.",
+		"firmware.sgb_bios_bin": "Завантажувальний ПЗП Super Game Boy",
+		"firmware.sgb_bios_bin.about": "Завантажувальне ПЗП Super Game Boy, 256 байтів. Воно належить Nintendo, і надати його потрібно самостійно.",
+		"setting.bios": "BIOS",
+		"setting.bios.about": "'on' запускає консоль з її власною програмою запуску (BIOS Game Boy Advance або завантажувальним ПЗП Game Boy), яку потрібно надати самостійно. 'off' одразу запускає гру на власній заміні mGBA; деякі таймінги тоді відрізняються від справжньої консолі. Це частина машини, тож запис потребує того самого значення.",
+		"setting.clockstart": "Початок годинника",
+		"setting.clockstart.about": "Дата й час (UTC), які показує годинник картриджа під час запуску машини. Потім він лічить власний час машини, а не комп'ютера. Це частина машини, тож запис потребує того самого значення.",
+		"setting.model": "Model",
+		"setting.model.about": "На якій консолі працює гра: GBA — Game Boy Advance, для ігор .gba; GB — Game Boy, GBC — Game Boy Color або SGB — Super Game Boy (з рамкою гри), для ігор .gb і .gbc. Це частина машини, тож запис потребує того самого значення.",
+		"slot.game": "Гра",
+		"slot.game.help": "Гра: вміст картриджа, файл .gba для Game Boy Advance або файл .gb чи .gbc для Game Boy, Game Boy Color або Super Game Boy.",
+		"slot.savedata": "Збережені дані",
+		"slot.savedata.help": "Пам'ять картриджа з батарейкою на початку: файл, який записує Emulator > Export Save Data..., або файл .sav іншого емулятора. Файл ніколи не змінюється. Залиште порожнім, щоб почати з порожньою пам'яттю.",
+		"suggest.model": "Консоль та, яку запитує файл гри: Game Boy Advance для гри .gba, Game Boy Color для гри Game Boy, у заголовку якої сказано, що вона на ньому працює, а інакше Game Boy."
+	}
+}

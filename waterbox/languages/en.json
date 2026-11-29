@@ -1,0 +1,30 @@
+{
+	"texts": {
+		"common.a_saved_data_file_is_identified": "a saved-data file is identified by its extension, .sav.",
+		"error.bios": "The BIOS file %1 is missing or is not %2 bytes. Give it, or set BIOS to off.",
+		"error.no_file": "No game file is in the project.",
+		"error.not_gb": "'%1' is not a Game Boy or Game Boy Color game. Choose the Game Boy Advance for it.",
+		"error.not_gba": "'%1' is not a Game Boy Advance game. Choose the Game Boy, Game Boy Color or Super Game Boy for it.",
+		"error.not_loaded": "'%1' could not be loaded.",
+		"error.not_read": "The game '%1' could not be read.",
+		"firmware.gb_bios_bin": "Game Boy boot ROM",
+		"firmware.gb_bios_bin.about": "The Game Boy's boot ROM (DMG), 256 bytes. It is Nintendo's and you have to supply it.",
+		"firmware.gba_bios_bin": "Game Boy Advance BIOS",
+		"firmware.gba_bios_bin.about": "The Game Boy Advance's BIOS, 16,384 bytes. It is Nintendo's and you have to supply it.",
+		"firmware.gbc_bios_bin": "Game Boy Color boot ROM",
+		"firmware.gbc_bios_bin.about": "The Game Boy Color's boot ROM (CGB), 2,304 bytes. It is Nintendo's and you have to supply it.",
+		"firmware.sgb_bios_bin": "Super Game Boy boot ROM",
+		"firmware.sgb_bios_bin.about": "The Super Game Boy's boot ROM, 256 bytes. It is Nintendo's and you have to supply it.",
+		"setting.bios": "BIOS",
+		"setting.bios.about": "'on' starts the console with its own start-up program (the Game Boy Advance's BIOS, or the Game Boy's boot ROM), which you have to supply. 'off' starts the game at once, on mGBA's own replacement for it; some timings then differ from a real console. It is part of the machine, so a movie needs the same value.",
+		"setting.clockstart": "Clock start",
+		"setting.clockstart.about": "The date and time (UTC) a cartridge's clock shows when the machine starts. It then counts the machine's own time, never the computer's. It is part of the machine, so a movie needs the same value.",
+		"setting.model": "Model",
+		"setting.model.about": "Which console the game runs on: GBA the Game Boy Advance, for .gba games; GB the Game Boy, GBC the Game Boy Color or SGB the Super Game Boy (with the game's border), for .gb and .gbc games. It is part of the machine, so a movie needs the same value.",
+		"slot.game": "Game",
+		"slot.game.help": "The game: the cartridge's contents, a .gba file for the Game Boy Advance, or a .gb or .gbc file for the Game Boy, the Game Boy Color or the Super Game Boy.",
+		"slot.savedata": "Saved data",
+		"slot.savedata.help": "The cartridge's battery-backed memory at the start: a file Emulator > Export Save Data... writes, or a .sav file of another emulator. The file is never changed. Leave this empty to start with the memory empty.",
+		"suggest.model": "The console is the one the game's file asks for: the Game Boy Advance for a .gba game, the Game Boy Color for a Game Boy game whose header says it works on it, and the Game Boy otherwise."
+	}
+}

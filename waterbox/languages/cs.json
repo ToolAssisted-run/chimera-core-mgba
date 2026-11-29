@@ -1,0 +1,30 @@
+{
+	"texts": {
+		"common.a_saved_data_file_is_identified": "Soubor uložených dat se pozná podle přípony .sav.",
+		"error.bios": "Soubor BIOS %1 chybí nebo nemá %2 bajtů. Dodejte ho, nebo nastavte BIOS na off.",
+		"error.no_file": "V projektu není soubor hry.",
+		"error.not_gb": "'%1' není hra pro Game Boy ani Game Boy Color. Zvolte pro ni Game Boy Advance.",
+		"error.not_gba": "'%1' není hra pro Game Boy Advance. Zvolte pro ni Game Boy, Game Boy Color nebo Super Game Boy.",
+		"error.not_loaded": "'%1' nelze načíst.",
+		"error.not_read": "Hru „%1“ se nepodařilo přečíst.",
+		"firmware.gb_bios_bin": "ROM zavaděče Game Boy",
+		"firmware.gb_bios_bin.about": "ROM zavaděče Game Boy (DMG), 256 bajtů. Je od Nintenda a musíš ho dodat.",
+		"firmware.gba_bios_bin": "BIOS Game Boy Advance",
+		"firmware.gba_bios_bin.about": "BIOS konzole Game Boy Advance, 16 384 bajtů. Patří společnosti Nintendo a musíte ho dodat sami.",
+		"firmware.gbc_bios_bin": "ROM zavaděče Game Boy Color",
+		"firmware.gbc_bios_bin.about": "ROM zavaděče Game Boy Color (CGB), 2 304 bajtů. Je od Nintenda a musíš ho dodat.",
+		"firmware.sgb_bios_bin": "Spouštěcí ROM Super Game Boye",
+		"firmware.sgb_bios_bin.about": "Spouštěcí ROM Super Game Boye, 256 bajtů. Patří společnosti Nintendo a musíte ji dodat sami.",
+		"setting.bios": "BIOS",
+		"setting.bios.about": "'on' spustí konzoli jejím vlastním spouštěcím programem (BIOS Game Boye Advance nebo spouštěcí ROM Game Boye), který musíte dodat. 'off' spustí hru hned, s náhradou, kterou má mGBA; některá časování se pak liší od skutečné konzole. Je součástí stroje, takže film potřebuje stejnou hodnotu.",
+		"setting.clockstart": "Počáteční čas hodin",
+		"setting.clockstart.about": "Datum a čas (UTC), které hodiny kazety ukazují při spuštění stroje. Pak počítají vlastní čas stroje, nikdy čas počítače. Je součástí stroje, takže film potřebuje stejnou hodnotu.",
+		"setting.model": "Model",
+		"setting.model.about": "Na které konzoli hra běží: GBA je Game Boy Advance pro hry .gba; GB je Game Boy, GBC Game Boy Color a SGB Super Game Boy (s rámečkem hry) pro hry .gb a .gbc. Je součástí stroje, takže film potřebuje stejnou hodnotu.",
+		"slot.game": "Hra",
+		"slot.game.help": "Hra: obsah kazety, soubor .gba pro Game Boy Advance nebo soubor .gb či .gbc pro Game Boy, Game Boy Color nebo Super Game Boy.",
+		"slot.savedata": "Uložená data",
+		"slot.savedata.help": "Baterií zálohovaná paměť kazety na začátku: soubor, který zapíše Emulator > Export Save Data..., nebo soubor .sav jiného emulátoru. Soubor se nikdy nemění. Nechte prázdné, chcete-li začít s prázdnou pamětí.",
+		"suggest.model": "Konzole je ta, kterou žádá soubor hry: Game Boy Advance pro hru .gba, Game Boy Color pro hru pro Game Boy, jejíž hlavička říká, že na něm funguje, a jinak Game Boy."
+	}
+}

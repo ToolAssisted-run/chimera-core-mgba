@@ -1,0 +1,30 @@
+{
+	"texts": {
+		"common.a_saved_data_file_is_identified": "ένα αρχείο αποθηκευμένων δεδομένων αναγνωρίζεται από την επέκτασή του, .sav.",
+		"error.bios": "Το αρχείο BIOS %1 λείπει ή δεν έχει μέγεθος %2 byte. Δώστε το ή ορίστε το BIOS σε off.",
+		"error.no_file": "Δεν υπάρχει αρχείο παιχνιδιού στο project.",
+		"error.not_gb": "Το '%1' δεν είναι παιχνίδι Game Boy ή Game Boy Color. Επιλέξτε το Game Boy Advance γι' αυτό.",
+		"error.not_gba": "Το '%1' δεν είναι παιχνίδι Game Boy Advance. Επιλέξτε Game Boy, Game Boy Color ή Super Game Boy γι' αυτό.",
+		"error.not_loaded": "Το '%1' δεν μπόρεσε να φορτωθεί.",
+		"error.not_read": "Το παιχνίδι '%1' δεν μπόρεσε να διαβαστεί.",
+		"firmware.gb_bios_bin": "ROM εκκίνησης του Game Boy",
+		"firmware.gb_bios_bin.about": "Το ROM εκκίνησης του Game Boy (DMG), 256 byte. Είναι της Nintendo και πρέπει να το προσθέσεις εσύ.",
+		"firmware.gba_bios_bin": "BIOS Game Boy Advance",
+		"firmware.gba_bios_bin.about": "Το BIOS του Game Boy Advance, 16.384 byte. Ανήκει στη Nintendo και πρέπει να το παρέχετε εσείς.",
+		"firmware.gbc_bios_bin": "ROM εκκίνησης του Game Boy Color",
+		"firmware.gbc_bios_bin.about": "Το ROM εκκίνησης του Game Boy Color (CGB), 2.304 byte. Είναι της Nintendo και πρέπει να το προσθέσεις εσύ.",
+		"firmware.sgb_bios_bin": "ROM εκκίνησης Super Game Boy",
+		"firmware.sgb_bios_bin.about": "Η ROM εκκίνησης του Super Game Boy, 256 byte. Ανήκει στη Nintendo και πρέπει να την παρέχετε εσείς.",
+		"setting.bios": "BIOS",
+		"setting.bios.about": "Το 'on' ξεκινά την κονσόλα με το δικό της πρόγραμμα εκκίνησης (το BIOS του Game Boy Advance ή τη ROM εκκίνησης του Game Boy), που πρέπει να παρέχετε εσείς. Το 'off' ξεκινά το παιχνίδι αμέσως, με το υποκατάστατο του ίδιου του mGBA· κάποιοι χρονισμοί τότε διαφέρουν από μια πραγματική κονσόλα. Είναι μέρος της μηχανής, οπότε μια ταινία χρειάζεται την ίδια τιμή.",
+		"setting.clockstart": "Έναρξη ρολογιού",
+		"setting.clockstart.about": "Η ημερομηνία και η ώρα (UTC) που δείχνει το ρολόι μιας κασέτας όταν ξεκινά η μηχανή. Μετά μετρά τον χρόνο της ίδιας της μηχανής, ποτέ του υπολογιστή. Είναι μέρος της μηχανής, οπότε μια ταινία χρειάζεται την ίδια τιμή.",
+		"setting.model": "Μοντέλο",
+		"setting.model.about": "Σε ποια κονσόλα τρέχει το παιχνίδι: GBA το Game Boy Advance, για παιχνίδια .gba· GB το Game Boy, GBC το Game Boy Color ή SGB το Super Game Boy (με το πλαίσιο του παιχνιδιού), για παιχνίδια .gb και .gbc. Είναι μέρος της μηχανής, οπότε μια ταινία χρειάζεται την ίδια τιμή.",
+		"slot.game": "Παιχνίδι",
+		"slot.game.help": "Το παιχνίδι: το περιεχόμενο της κασέτας, ένα αρχείο .gba για το Game Boy Advance, ή ένα αρχείο .gb ή .gbc για το Game Boy, το Game Boy Color ή το Super Game Boy.",
+		"slot.savedata": "Αποθηκευμένα δεδομένα",
+		"slot.savedata.help": "Η μνήμη με μπαταρία της κασέτας στην αρχή: ένα αρχείο που γράφει το Emulator > Export Save Data..., ή ένα αρχείο .sav άλλου εξομοιωτή. Το αρχείο δεν αλλάζει ποτέ. Αφήστε το κενό για να ξεκινήσετε με άδεια μνήμη.",
+		"suggest.model": "Η κονσόλα είναι αυτή που ζητά το αρχείο του παιχνιδιού: το Game Boy Advance για ένα παιχνίδι .gba, το Game Boy Color για ένα παιχνίδι Game Boy του οποίου η κεφαλίδα λέει ότι λειτουργεί σε αυτό, και αλλιώς το Game Boy."
+	}
+}

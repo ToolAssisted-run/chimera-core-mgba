@@ -1,0 +1,30 @@
+{
+	"texts": {
+		"common.a_saved_data_file_is_identified": "un fitxer de dades desades s'identifica per la seua extensió, .sav.",
+		"error.bios": "Falta el fitxer de BIOS %1 o no té %2 bytes. Proporcioneu-lo o poseu BIOS a off.",
+		"error.no_file": "No hi ha cap fitxer de joc al projecte.",
+		"error.not_gb": "'%1' no és un joc de Game Boy ni de Game Boy Color. Trieu-hi la Game Boy Advance.",
+		"error.not_gba": "'%1' no és un joc de Game Boy Advance. Trieu-hi la Game Boy, la Game Boy Color o el Super Game Boy.",
+		"error.not_loaded": "No s'ha pogut carregar «%1».",
+		"error.not_read": "No s'ha pogut llegir el joc '%1'.",
+		"firmware.gb_bios_bin": "ROM d'arrencada de la Game Boy",
+		"firmware.gb_bios_bin.about": "La ROM d'arrencada de la Game Boy (DMG), 256 bytes. És de Nintendo i l'heu de proporcionar vosaltres.",
+		"firmware.gba_bios_bin": "BIOS del Game Boy Advance",
+		"firmware.gba_bios_bin.about": "La BIOS de la Game Boy Advance, 16.384 bytes. És de Nintendo i l'heu de proporcionar vosaltres.",
+		"firmware.gbc_bios_bin": "ROM d'arrencada de la Game Boy Color",
+		"firmware.gbc_bios_bin.about": "La ROM d'arrencada de la Game Boy Color (CGB), 2.304 bytes. És de Nintendo i l'heu de proporcionar vosaltres.",
+		"firmware.sgb_bios_bin": "ROM d'arrencada del Super Game Boy",
+		"firmware.sgb_bios_bin.about": "La ROM d'arrencada del Super Game Boy, 256 bytes. És de Nintendo i l'heu de proporcionar vosaltres.",
+		"setting.bios": "BIOS",
+		"setting.bios.about": "'on' engega la consola amb el seu propi programa d'arrencada (la BIOS de la Game Boy Advance o la ROM d'arrencada de la Game Boy), que heu de proporcionar. 'off' comença el joc de seguida, amb el substitut propi de mGBA; aleshores alguns temps difereixen d'una consola real. Forma part de la màquina, així que una pel·lícula necessita el mateix valor.",
+		"setting.clockstart": "Inici del rellotge",
+		"setting.clockstart.about": "La data i l'hora (UTC) que mostra el rellotge d'un cartutx quan la màquina s'engega. Després compta el temps de la mateixa màquina, mai el de l'ordinador. Forma part de la màquina, així que una pel·lícula necessita el mateix valor.",
+		"setting.model": "Model",
+		"setting.model.about": "En quina consola s'executa el joc: GBA la Game Boy Advance, per a jocs .gba; GB la Game Boy, GBC la Game Boy Color o SGB el Super Game Boy (amb la vora del joc), per a jocs .gb i .gbc. Forma part de la màquina, així que una pel·lícula necessita el mateix valor.",
+		"slot.game": "Joc",
+		"slot.game.help": "El joc: el contingut del cartutx, un fitxer .gba per a la Game Boy Advance, o un fitxer .gb o .gbc per a la Game Boy, la Game Boy Color o el Super Game Boy.",
+		"slot.savedata": "Dades desades",
+		"slot.savedata.help": "La memòria amb bateria del cartutx a l'inici: un fitxer com el que escriu Emulador > Exporta les dades desades..., o un fitxer .sav d'un altre emulador. El fitxer no es modifica mai. Deixeu-ho buit per començar amb la memòria buida.",
+		"suggest.model": "La consola és la que demana el fitxer del joc: la Game Boy Advance per a un joc .gba, la Game Boy Color per a un joc de Game Boy la capçalera del qual diu que hi funciona, i la Game Boy en els altres casos."
+	}
+}
