@@ -259,7 +259,7 @@ Not caught, and why:
 - No game was played through; the four games ran 2,000 frames each.
 - No speed was measured.
 
-### Proposed, for the owner
+### Proposed, for the owner (decided: see the next entry)
 
 1. **The systems**: GBA, GB, GBC and SGB as the package's machines. Not
    declared: mGBA's Game Boy Advance running Game Boy games (its AGB model),
@@ -279,3 +279,167 @@ Not caught, and why:
    `sgb_bios.bin` (mGBA's and libretro's names), each pinned to the one known
    dump.
 8. **mGBA 0.10.5** and not master.
+
+## 2026-11-29: the owner's decisions, and mGBA's master branch
+
+The owner decided the questions of the entry above on 2026-11-29. Each is
+marked (user-decided, 2026-11-29), with what was built for it and what
+proves it. Measured on the same Linux machine and Chimera as above; the
+numbers of the entry above are 0.10.5's and are kept as they were.
+
+### mGBA's master branch (user-decided, 2026-11-29)
+
+`extern/mgba` is mGBA's master branch at **c4fe856f2b33d116b8f54267359d4c81653759f6**
+(2026-11-25 01:55:19 -0800, "SDL: Disable Windows message loop when pumping
+events"), not the 0.10.5 release. It is not a release; `waterbox/version.c`
+says so (0.11-c4fe856f). What changed for the core:
+
+- **Sound**: mGBA's master hands the sound over at the console's own rate
+  (`getAudioBuffer`, `audioSampleRate`) where 0.10.5 resampled it with
+  blip_buf, which master no longer carries. The core now brings it to
+  32,768 samples a second itself, averaging each run of 1, 2, 4 or 8 samples
+  (the Game Boy gives 131,072 a second; the Game Boy Advance 32,768, or up
+  to 262,144 when a game sets a finer SOUNDBIAS). Whole numbers only. The
+  count is the same as on 0.10.5 (328,708 samples in 600 frames on the Game
+  Boy Advance program; 329,144 on the Game Boy one, 329,120 before), and the
+  samples are not: every report's sound digest differs from 0.10.5's.
+- **blip_buf is gone** from the package, and with it the LGPL from its
+  licences: mGBA (MPL 2.0) and inih (BSD) remain.
+- **mCoreLoadConfig now reads mGBA's own settings file on the computer** (with
+  `ENABLE_VFS`, which master's libretro core sets too). In the sandbox that
+  asked for `getcwd` (system call 79), which miniBox refuses, so Chimera's
+  window could not open a project; natively it would have read
+  `~/.config/mgba`. The core now applies its options with
+  `mCoreLoadForeignConfig`, which reads no file, and sets `useBios` off so
+  mGBA never looks for a BIOS in its own folder.
+- **Names**: the Game Boy Advance's memory constants have a `GBA_` prefix;
+  `desiredVideoDimensions` is `currentVideoSize`; the rumble interface is
+  `reset`/`setRumble(on, since)`/`integrate`. Source files moved
+  (`src/gb/mbc/`, `src/util/image/`, new `vector.c`, `sha1.c`, `md5.c`).
+- **The machine against 0.10.5**, the same inputs to both builds:
+  - the pictures are the same at every report (60 of 60) of the Game Boy
+    Advance program, the Game Boy program, Mega Man Battle Network from the
+    BIOS and Pokemon Gold with no boot ROM; lag frames the same;
+  - mGBA's own BIOS (with BIOS off) changed: 224 of its 16,384 bytes differ
+    (master fixed SoftReset, CpuSet and a locked BIOS read);
+  - Pokemon Gold on the Game Boy Color: 6,144 bytes of work memory differ
+    after 600 frames, in banks 2, 4 and 5: master starts them at 00 where
+    0.10.5 started them at FF;
+  - savestates are a little larger (1,090,688 bytes on the Game Boy Advance
+    program, 1,061,974 before; 586,880 on the Game Boy one, 521,302 before).
+
+### The systems and the hardware models (user-decided, 2026-11-29)
+
+GBA, GB, GBC and SGB as before, and three more of mGBA's Game Boy models as
+choices of Model, each a machine of the package: MGB (Game Boy Pocket,
+system GB), AGB (a Game Boy Advance running a Game Boy game, system GBC)
+and SGB2 (Super Game Boy 2, system SGB), with boot ROMs `mgb_bios.bin`
+(4E68F9DA), `agb_bios.bin` (FA5287E2) and `sgb2_bios.bin` (93407EA1).
+
+Proof that each is its own machine, `consoles:registers`: the program keeps
+the registers it started with, which a game reads to know where it runs.
+With no boot ROM: GB A=01 B=00 C=13, MGB A=FF C=13, SGB A=01 C=14, SGB2 A=FF
+C=14, GBC A=11 B=00, AGB A=11 B=01 (the last two with a Game Boy Color
+game). With the boot ROMs the program starts at frame 334 (GB and MGB), 186
+(GBC and AGB), 28 (SGB and SGB2), 271 (GBA). Native, sandbox and a state
+saved and loaded every frame give the same 60 digests on MGB, AGB and SGB2
+(`consoles:models-sandbox`), and the boot tests compare native with sandbox
+for all seven.
+
+### BIOS on by default (user-decided, 2026-11-29)
+
+Unchanged.
+
+### Idle-loop skipping, a setting, off (user-decided, 2026-11-29)
+
+`idleLoops`: off (mGBA's `ignore`, the default) or on (mGBA's `detect`).
+
+- Off is the run of before: `settings:idle-loops-off`, the setting given as
+  off and left out give the same 60 digests.
+- It reaches mGBA: `settings:idle-loops-on` reads mGBA's own state through
+  the native runner (`MGBA_SHOW_IDLE`): off, optimization -1 (ignore); on,
+  1 (detect). The test program's wait (an ARM loop reading VCOUNT) is not a
+  loop mGBA skips, and its machine is the same either way.
+- On games it matters: with it on, mGBA found and skipped a loop in Mega Man
+  Battle Network (at 0800032E) and WarioWare, Inc. (08000F62). Native and
+  sandbox still agree, but the machine is not the one with it off: Mega Man
+  Battle Network's memory differs at 18 of 20 reports, WarioWare's sound at
+  16 (its memory, picture and lag are the same). This is why off is the
+  default.
+
+### Opposite directions, a setting, allowed (user-decided, 2026-11-29)
+
+`opposingDirections`: allowed (default) or blocked (mGBA's
+`allowOpposingDirections`). `settings:opposing`: Left with Right and Up with
+Down held together reach the program as all four (240) when allowed, and as
+neither of a pair when blocked, while A after them still reaches it (1), on
+the Game Boy and the Game Boy Advance; native and sandbox the same.
+
+### Sensors on P1, and a rumble sign (user-decided, 2026-11-29)
+
+The sensors stay P1's axes. `rumble`: off (default) or on. On, a frame in
+which the cartridge's motor ran shows a 16 by 10 sign in the picture's top
+right corner, drawn into the picture Chimera reads and never into mGBA's.
+The motor's state is noted by the core's own `mRumble` and read back by
+nothing of the machine.
+
+- `settings:rumble`: a Game Boy MBC5 rumble cartridge of this repository's
+  (`tests/make-testprog.py rumble`) runs the motor while A is held (frames
+  50 to 69, and frame 70, where the program sees A let go). With Rumble on,
+  only the reports of frames 50, 60 and 70 differ from Rumble off, at frame
+  60 in 72 pixels at x 143-158, y 2-9 of 160x144; the memory and sound are
+  the same; a cartridge with no motor gives the same pictures with Rumble
+  on; native, sandbox and a state every frame agree with it on.
+- `settings:rumble-gba`: the same on the Game Boy Advance, a program with
+  the game code RZWE (mGBA's table gives it a rumble motor, as WarioWare:
+  Twisted! has) driving the motor through the cartridge's I/O port: frames
+  50, 60, 70, at x 223-238, y 2-9 of 240x160.
+- No game with a rumble motor was at hand (none in the owner's ROM
+  folders): `game:rumble` says SKIP. The test programs stand in for one.
+
+### The clock's start, a setting (user-decided, 2026-11-29)
+
+`clockStart`, a date and time (Chimera's `datetime`), default 2000-01-01
+00:00:00 UTC, part of the project's settings and so of the machine. It is
+the core's own setting and not Chimera's project clock start (the
+sandbox's, default 2017-05-27 12:44:28): Chimera's design log says a core
+whose clock is its own does not follow that one, and the Cemu and 86Box
+cores take their emulated clocks' start the same way. `settings:clock-start`:
+with 1000000000 the cartridge's clock reads 1000000010 after 600 frames, and
+946684810 with the default.
+
+### Firmware names and hashes (user-decided, 2026-11-29)
+
+Unchanged, and the three new boot ROMs above named the same way.
+
+### Publishing (user-decided, 2026-11-29)
+
+The owner publishes: the repository, the roster row and the README row.
+
+### Measured (2026-11-29, on c4fe856f)
+
+- `waterbox/run-gate.sh`: 65 passed, 0 failed, 1 skipped (`game:rumble`, no
+  rumble game), with the seven BIOS files and four games of tests/roms-local
+  and tests/games-local. On CI the BIOS and game tests say SKIP.
+- `tests/run-frontend.sh`: 6 passed (Chimera's window, headless, Qt's
+  software drawing).
+- Chimera's `test-packages`: 26 passed.
+- Broken on purpose, each change in a copy of the core, both builds
+  rebuilt, the test script run: every change listed in the entry above was
+  caught again on master by the same tests, and these new ones were caught:
+  opposite directions not passed to mGBA (`settings:opposing`); the idle
+  setting not passed (`settings:idle-loops-on`); the rumble sign drawn with
+  Rumble off, and never drawn (`settings:rumble`, `settings:rumble-gba`);
+  MGB set up as a DMG (`consoles:registers`); Clock start not read
+  (`settings:clock-start`). Not caught: the sound's first sample of each run
+  taken instead of the run's average (the tests count samples and check that
+  the sound follows the buttons, not its shape); the GB keypad read through
+  mGBA's own I/O read (as before); and 32,000 for the core's rate, which on
+  master changes nothing (the rate is now only the divisor of the console's,
+  and both round to the same).
+
+### Not proved
+
+The same as above: no Windows, macOS or aarch64 run, no movie replayed in a
+new process, no game played through, no rumble, solar, gyro or real-time
+clock game, no Game Boy Camera or link cable.

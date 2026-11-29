@@ -14,7 +14,8 @@ Chimera on Linux, Windows and macOS for its CPU (x86_64 or aarch64).
 
 ## mGBA's source
 
-mGBA is a submodule, `extern/mgba`, at the 0.10.5 release tag:
+mGBA is a submodule, `extern/mgba`, at a commit of its master branch
+(docs/PLAN.md names it):
 
 ```sh
 git submodule update --init
@@ -23,8 +24,8 @@ git submodule update --init
 The core compiles the files mGBA's `CMakeLists.txt` puts in its libretro
 core: the ARM7TDMI and SM83 processors, the Game Boy Advance and Game Boy
 machines, mGBA's core and utility code, its file layer over memory and file
-descriptors, blip_buf and inih, with that core's defines (`DISABLE_THREADING`,
-`MGBA_STANDALONE`, `MINIMAL_CORE=2`) and the picture in 32-bit colour.
+descriptors, and inih, with that core's defines (`DISABLE_THREADING`,
+`MGBA_STANDALONE`, `MINIMAL_CORE=2`, `ENABLE_VFS`) and the picture in 32-bit colour.
 `waterbox/version.c` stands in for the file mGBA's CMake writes. There are no
 patches to mGBA. If one is ever needed, it goes in `patches/` as a numbered
 file: edit the files in `extern/mgba`, build and test, add the file to the
@@ -45,7 +46,8 @@ waterbox/setup-guest.sh -m <miniBox> && ninja -C build/meson-guest core.wbx
 
 Both runners take a work folder that holds what the sandbox would see: the
 game under its name, a BIOS or boot ROM under its id (`gba_bios.bin`,
-`gb_bios.bin`, `gbc_bios.bin`, `sgb_bios.bin`), a file `slots`
+`gb_bios.bin`, `mgb_bios.bin`, `gbc_bios.bin`, `agb_bios.bin`, `sgb_bios.bin`,
+`sgb2_bios.bin`), a file `slots`
 (`{"game":["game.gba"]}`, with `"savedata":["game.sav"]` for saved data) and
 a file `settings` (`{"model":"GBA","bios":"off"}`). With no `model` the
 file's extension chooses: `.gba` the Game Boy Advance, `.gbc` the Game Boy
@@ -54,6 +56,8 @@ options they share (`--frames`, `--report`, `--press`, `--axis`, `--inputs`,
 `--watch`, `--vid-out`, `--av-stream`, `--dump-domain` (up to 8),
 `--savedata-out`, `--list-panel`); `run-wbx` adds `--rerecord`, `--session`
 and `--rewind`. `tests/bgra-to-png.py` turns a `--vid-out` picture into a PNG.
+With `MGBA_SHOW_IDLE=1`, `run-native` also prints what mGBA made of the
+Idle-loop skipping setting and the idle loop it found (for the tests).
 
 ## The package
 
@@ -79,15 +83,19 @@ no file of anyone's:
 - `tests/gba-testprog.s` is a Game Boy Advance program of this repository's
   own (`tests/make-gba-testprog.py` assembles it). It reads the buttons,
   counts frames, keeps a battery-backed SRAM, makes a tone, turns the
-  picture off while Select is held, and, built with the game code of a
-  cartridge with a tilt sensor, reads the sensor. `tests/gba-results.py`
+  picture off while Select is held; built with the game code of a
+  cartridge with a tilt sensor, it reads the sensor, and with that of one
+  with a rumble motor, it runs the motor while A is held. `tests/gba-results.py`
   reads what it left in IWRAM.
 - `tests/make-testprog.py` writes a Game Boy cartridge of this repository's
-  own (taken from the Gambatte core), which does the same on the Game Boy
-  and reads the cartridge's clock. `tests/results.py` reads what it left.
+  own (taken from the Gambatte core, with additions), which does the same
+  on the Game Boy, reads the cartridge's clock and keeps the registers the
+  console started with; with `rumble`, it is an MBC5 cartridge whose motor
+  runs while A is held. `tests/results.py` reads what it left.
 
 The BIOS tests need the files in `tests/roms-local/` (`gba_bios.bin`,
-`gb_bios.bin`, `gbc_bios.bin`, `sgb_bios.bin`), and the game tests any
+`gb_bios.bin`, `mgb_bios.bin`, `gbc_bios.bin`, `agb_bios.bin`, `sgb_bios.bin`,
+`sgb2_bios.bin`), and the game tests any
 `.gba`, `.gb` or `.gbc` files in `tests/games-local/`. The Game Boy Advance
 BIOS test also needs a `.gba` game there: the BIOS checks the logo in a
 cartridge's header, which this repository does not carry, so it is copied

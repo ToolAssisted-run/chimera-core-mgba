@@ -16,6 +16,9 @@ v = {
     "starts": w[5],         # how many times the cartridge was started
     "linkIn": w[6],         # the last byte that came through the link port
     "linkCount": w[7],      # how many transfers finished (counting on from 255 to 0)
+    "bootA": w[8] if len(w) > 10 else 0,   # A, B and C as the program started
+    "bootB": w[9] if len(w) > 10 else 0,
+    "bootC": w[10] if len(w) > 10 else 0,
 }
 if len(sys.argv) > 2:
     print(v[sys.argv[2]])

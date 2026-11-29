@@ -391,6 +391,125 @@ done
 check "consoles:sandbox" "on the Game Boy Color and the Super Game Boy too, native, sandbox and a state saved and loaded every frame print the same digests ($(wc -l < "$work/s-gbc.stream") and $(wc -l < "$work/s-sgb.stream"))" \
 	sh -c "cmp -s '$work/s-gbc.stream' '$work/s-gbc-box.stream' && cmp -s '$work/s-gbc.stream' '$work/s-gbc-rr.stream' && cmp -s '$work/s-sgb.stream' '$work/s-sgb-box.stream' && cmp -s '$work/s-sgb.stream' '$work/s-sgb-rr.stream' && [ -s '$work/s-sgb.stream' ]"
 
+# ------------------------------------------------- the Game Boy's hardware models
+# Each model starts the program with registers of its own, as the console's
+# boot ROM leaves them (mGBA sets them so with no boot ROM): the Game Boy A=01
+# C=13, the Pocket A=FF C=13, the Super Game Boy A=01 C=14, the Super Game Boy 2
+# A=FF C=14; with a Game Boy Color game, the Game Boy Color A=11 B=00 and a Game
+# Boy Advance A=11 B=01. A game reads them to know where it runs.
+regs=""
+for pair in GB:testprog.gb MGB:testprog.gb SGB:testprog.gb SGB2:testprog.gb GBC:testprog.gbc AGB:testprog.gbc; do
+	m="${pair%%:*}"; prog="${pair#*:}"
+	folder "hw-$m" "{\"model\":\"$m\",\"bios\":\"off\"}" "$progs/$prog"
+	nat "hw-$m" "hw-$m" --frames 30 --report 30 --dump-domain WRAM "$work/hw-$m.wram"
+	regs="$regs$m=$(printf '%02X%02X%02X' "$(r "$work/hw-$m.wram" bootA)" "$(r "$work/hw-$m.wram" bootB)" "$(r "$work/hw-$m.wram" bootC)") "
+done
+check "consoles:registers" "each of the six Game Boy models starts the program with the registers of its own (A B C: $regs)" \
+	[ "$regs" = "GB=010013 MGB=FF0013 SGB=010014 SGB2=FF0014 GBC=110000 AGB=110100 " ]
+for m in MGB AGB SGB2; do
+	box "hw-$m-box" "hw-$m" $allrun
+	box "hw-$m-rr" "hw-$m" $allrun --rerecord
+	nat "hw-$m-all" "hw-$m" $allrun
+	for n in "hw-$m-all" "hw-$m-box" "hw-$m-rr"; do stream "$work/$n.out" > "$work/$n.stream"; done
+done
+check "consoles:models-sandbox" "on the Game Boy Pocket, the Game Boy Advance in Game Boy mode and the Super Game Boy 2, native, sandbox and a state saved and loaded every frame print the same $(wc -l < "$work/hw-MGB-all.stream") digests each" \
+	sh -c "for m in MGB AGB SGB2; do [ -s '$work/'hw-\$m-all.stream ] && cmp -s '$work/'hw-\$m-all.stream '$work/'hw-\$m-box.stream && cmp -s '$work/'hw-\$m-all.stream '$work/'hw-\$m-rr.stream || exit 1; done"
+
+# ------------------------------------------------- the settings
+# Idle loops: off (the default) is the setting left out; on lets mGBA skip
+# the program's wait for the vertical blank, which gives the same machine
+# faster (the setting reaching mGBA shows only in the time a run takes)
+folder idle-off "{\"model\":\"GB\",\"bios\":\"off\",\"idleLoops\":\"off\"}" "$progs/testprog.gb"
+nat idle-off idle-off $allrun
+stream "$work/idle-off.out" > "$work/idle-off.stream"
+check "settings:idle-loops-off" "Idle-loop skipping off gives the very run of the setting left out: the same $(wc -l < "$work/idle-off.stream") digests of the Game Boy program with presses" \
+	same "$work/all.stream" "$work/idle-off.stream"
+if [ "$have_as" = 1 ]; then
+	folder gidle-on "{\"model\":\"GBA\",\"bios\":\"off\",\"idleLoops\":\"on\"}" "$progs/testprog.gba"
+	folder gidle-off "{\"model\":\"GBA\",\"bios\":\"off\",\"idleLoops\":\"off\"}" "$progs/testprog.gba"
+	t0=$(date +%s%N); MGBA_SHOW_IDLE=1 nat gidle-off gidle-off --frames 4000 --report 100; t1=$(date +%s%N)
+	MGBA_SHOW_IDLE=1 nat gidle-on gidle-on --frames 4000 --report 100; t2=$(date +%s%N)
+	off_ms=$(( (t1 - t0) / 1000000 )); on_ms=$(( (t2 - t1) / 1000000 ))
+	stream "$work/gidle-off.out" > "$work/gidle-off.stream"; stream "$work/gidle-on.out" > "$work/gidle-on.stream"
+	idle_off="$(grep '^idle' "$work/gidle-off.out")"; idle_on="$(grep '^idle' "$work/gidle-on.out")"
+	check "settings:idle-loops-on" "Idle-loop skipping reaches mGBA: off, mGBA's own state says '$idle_off' (-1 is mGBA's 'ignore', and no loop); on, '$idle_on' (1 is mGBA's 'detect': it looks for loops to skip; the program's wait, an ARM loop reading VCOUNT, is not one mGBA skips, so no loop is found); the machine is the same either way ($(cmp -s "$work/gidle-off.stream" "$work/gidle-on.stream" && echo the same || echo NOT the same) 40 digests of 4,000 frames; $on_ms ms with it, $off_ms ms without, on a busy machine)" \
+		sh -c "[ '$idle_off' = 'idle optimization -1 loop ffffffff' ] && echo '$idle_on' | grep -q '^idle optimization [01] ' && cmp -s '$work/gidle-off.stream' '$work/gidle-on.stream'"
+	folder gopp "{\"model\":\"GBA\",\"bios\":\"off\",\"opposingDirections\":\"blocked\"}" "$progs/testprog.gba"
+	nat gopp-a v --frames 100 --press 2:50:10 --press 3:50:10 --press 0:70:10 --press 1:70:10 --dump-domain IWRAM "$work/gopp-a.iwram"
+	nat gopp-b gopp --frames 100 --press 2:50:10 --press 3:50:10 --press 0:70:10 --press 1:70:10 --press 7:90:5 --dump-domain IWRAM "$work/gopp-b.iwram"
+	gopp_a="$(a "$work/gopp-a.iwram" padSeen)"; gopp_b="$(a "$work/gopp-b.iwram" padSeen)"
+else
+	report "settings:idle-loops-on" SKIP "needs binutils-arm-none-eabi for the Game Boy Advance test program"
+	gopp_a=""; gopp_b=""
+fi
+folder opp "{\"model\":\"GB\",\"bios\":\"off\",\"opposingDirections\":\"blocked\"}" "$progs/testprog.gb"
+nat opp-a t --frames 100 --press 2:50:10 --press 3:50:10 --press 0:70:10 --press 1:70:10 --dump-domain WRAM "$work/opp-a.wram"
+nat opp-b opp --frames 100 --press 2:50:10 --press 3:50:10 --press 0:70:10 --press 1:70:10 --press 7:90:5 --dump-domain WRAM "$work/opp-b.wram"
+box opp-box opp --frames 100 --report 10 --press 2:50:10 --press 3:50:10 --press 0:70:10 --press 1:70:10
+nat opp-nat opp --frames 100 --report 10 --press 2:50:10 --press 3:50:10 --press 0:70:10 --press 1:70:10
+stream "$work/opp-box.out" > "$work/opp-box.stream"; stream "$work/opp-nat.out" > "$work/opp-nat.stream"
+check "settings:opposing" "Left with Right, and Up with Down, held together: allowed (the default), the program sees all four (Game Boy $(r "$work/opp-a.wram" padSeen), Game Boy Advance ${gopp_a:-not run}: 240); blocked, it sees neither of a pair, and A pressed after them still (Game Boy $(r "$work/opp-b.wram" padSeen), Game Boy Advance ${gopp_b:-not run}: 1); native and sandbox the same blocked" \
+	sh -c "[ '$(r "$work/opp-a.wram" padSeen) $(r "$work/opp-b.wram" padSeen)' = '240 1' ] && { [ -z '$gopp_a' ] || [ '$gopp_a $gopp_b' = '240 1' ]; } && cmp -s '$work/opp-box.stream' '$work/opp-nat.stream' && [ -s '$work/opp-box.stream' ]"
+
+# Rumble: on, a frame in which the cartridge's motor ran shows a small sign in
+# the picture's top right corner (16 by 10 pixels), and nothing else changes:
+# not the rest of the picture, not the memory, not the sound
+python3 "$root/tests/make-testprog.py" "$progs/rumble.gb" rumble
+folder rmb-on "{\"model\":\"GB\",\"bios\":\"off\",\"rumble\":\"on\"}" "$progs/rumble.gb"
+folder rmb-off "{\"model\":\"GB\",\"bios\":\"off\"}" "$progs/rumble.gb"
+folder rmb-plain "{\"model\":\"GB\",\"bios\":\"off\",\"rumble\":\"on\"}" "$progs/testprog.gb"
+rmbrun="--frames 120 --report 10 --press 7:50:20"
+nat rmb-on rmb-on $rmbrun; nat rmb-off rmb-off $rmbrun
+box rmb-on-box rmb-on $rmbrun; box rmb-on-rr rmb-on $rmbrun --rerecord
+nat rmb-plain rmb-plain --frames 120 --report 10 --press 7:50:20; nat rmb-plain-off t --frames 120 --report 10 --press 7:50:20
+nat rmb-on60 rmb-on --frames 60 --report 60 --press 7:50:20 --vid-out "$work/rmb-on60.vid"
+nat rmb-off60 rmb-off --frames 60 --report 60 --press 7:50:20 --vid-out "$work/rmb-off60.vid"
+# where the two pictures differ: the box around the differing pixels, and how many
+rdiff() { python3 - "$1" "$2" <<'PY'
+import sys
+a = open(sys.argv[1], "rb").read(); b = open(sys.argv[2], "rb").read()
+w, h = map(int, a.split(b"\n", 1)[0].split()); a = a.split(b"\n", 1)[1]; b = b.split(b"\n", 1)[1]
+d = [(i // 4) for i in range(0, len(a), 4) if a[i:i + 4] != b[i:i + 4]]
+if not d:
+    print("none"); sys.exit()
+xs = [p % w for p in d]; ys = [p // w for p in d]
+print("%d pixels in x %d-%d y %d-%d of %dx%d" % (len(d), min(xs), max(xs), min(ys), max(ys), w, h))
+PY
+}
+rmb_where="$(rdiff "$work/rmb-on60.vid" "$work/rmb-off60.vid")"
+rmb_frames="$(paste <(stream "$work/rmb-on.out" | awk '{print $2, $7}') <(stream "$work/rmb-off.out" | awk '{print $7}') | awk '$2 != $3 {printf "%s ", $1}')"
+for n in rmb-on rmb-off rmb-on-box rmb-on-rr rmb-plain rmb-plain-off; do stream "$work/$n.out" | awk '{$7 = ""; print}' > "$work/$n.machine"; stream "$work/$n.out" > "$work/$n.stream"; done
+check "settings:rumble" "a Game Boy MBC5 rumble cartridge of this repository's (the motor runs while A is held, frames 50 to 69, and until the program sees A let go, in frame 70): with Rumble on, the pictures differ from Rumble off at the reports of frames $rmb_frames(only those), at frame 60 in $rmb_where (the sign's corner), and the memory and sound are the same; on a cartridge with no motor Rumble on changes no picture; native, sandbox and a state every frame the same with it on" \
+	sh -c "[ '$rmb_frames' = '50 60 70 ' ] && echo '$rmb_where' | grep -qE 'in x 14[0-9]-15[0-9] y [0-9]-[0-9]+ of 160x144' && cmp -s '$work/rmb-on.machine' '$work/rmb-off.machine' && cmp -s '$work/rmb-plain.stream' '$work/rmb-plain-off.stream' && cmp -s '$work/rmb-on.stream' '$work/rmb-on-box.stream' && cmp -s '$work/rmb-on.stream' '$work/rmb-on-rr.stream'"
+if [ "$have_as" = 1 ]; then
+	python3 "$root/tests/make-gba-testprog.py" "$progs/rumble.gba" rumble
+	folder grmb-on "{\"model\":\"GBA\",\"bios\":\"off\",\"rumble\":\"on\"}" "$progs/rumble.gba"
+	folder grmb-off "{\"model\":\"GBA\",\"bios\":\"off\"}" "$progs/rumble.gba"
+	nat grmb-on grmb-on $rmbrun; nat grmb-off grmb-off $rmbrun
+	nat grmb-on60 grmb-on --frames 60 --report 60 --press 7:50:20 --vid-out "$work/grmb-on60.vid"
+	nat grmb-off60 grmb-off --frames 60 --report 60 --press 7:50:20 --vid-out "$work/grmb-off60.vid"
+	grmb_where="$(rdiff "$work/grmb-on60.vid" "$work/grmb-off60.vid")"
+	grmb_frames="$(paste <(stream "$work/grmb-on.out" | awk '{print $2, $7}') <(stream "$work/grmb-off.out" | awk '{print $7}') | awk '$2 != $3 {printf "%s ", $1}')"
+	for n in grmb-on grmb-off; do stream "$work/$n.out" | awk '{$7 = ""; print}' > "$work/$n.machine"; done
+	check "settings:rumble-gba" "a Game Boy Advance cartridge with a rumble motor (game code RZWE, as mGBA's table has it; the program runs the motor through the cartridge's I/O port while A is held): with Rumble on, the pictures differ from Rumble off at the reports of frames $grmb_frames(only those), at frame 60 in $grmb_where, and the memory and sound are the same" \
+		sh -c "[ '$grmb_frames' = '50 60 70 ' ] && echo '$grmb_where' | grep -qE 'in x 22[0-9]-23[0-9] y [0-9]-[0-9]+ of 240x160' && cmp -s '$work/grmb-on.machine' '$work/grmb-off.machine'"
+else
+	report "settings:rumble-gba" SKIP "needs binutils-arm-none-eabi for the Game Boy Advance test program"
+fi
+report "game:rumble" SKIP "no game with a rumble motor was at hand (none in the owner's ROM folders); the test programs above stand in for one"
+
+# Clock start: the cartridge's clock starts at the project's date. Export Save
+# Data writes, after the clock's registers, the time they hold (mGBA's
+# layout): Clock start plus the machine's 10 seconds of 600 frames
+folder cst "{\"model\":\"GB\",\"bios\":\"off\",\"clockStart\":1000000000}" "$progs/testprog.gb"
+mkdir -p "$work/cst-sv" "$work/cst0-sv"
+nat cst cst --frames 600 --savedata-out "$work/cst-sv"
+nat cst0 t --frames 600 --savedata-out "$work/cst0-sv"
+cst_t="$(python3 -c "import struct, sys; print(struct.unpack('<Q', open(sys.argv[1], 'rb').read()[-8:])[0])" "$work/cst-sv/testprog.sav" 2> /dev/null)"
+cst0_t="$(python3 -c "import struct, sys; print(struct.unpack('<Q', open(sys.argv[1], 'rb').read()[-8:])[0])" "$work/cst0-sv/testprog.sav" 2> /dev/null)"
+check "settings:clock-start" "the cartridge's clock starts at Clock start: after 600 frames its time is $cst_t with Clock start 1000000000 (2001-09-09 01:46:40 UTC), and $cst0_t with the default, 946684800 (2000-01-01 00:00:00 UTC); both are 10 seconds on" \
+	[ "$cst_t $cst0_t" = "1000000010 946684810" ]
+
 # ------------------------------------------------- what is refused
 mkdir -p "$work/none"
 printf '{"game":[]}' > "$work/none/slots"; printf '{}' > "$work/none/settings"
@@ -407,7 +526,8 @@ check "refused:no-boot-rom" "with BIOS 'on' and no boot ROM given, a Game Boy is
 # ------------------------------------------------- with the BIOS and boot ROMs
 # the frame the program starts at with no boot ROM, from the runs above
 nobios_GB=$((300 - $(r "$work/idle.wram" frames))); nobios_GBC=$((300 - $(r "$work/gbc.wram" frames))); nobios_SGB=$((300 - $(r "$work/sgb.wram" frames)))
-for pair in "gb_bios.bin:GB:testprog.gb" "gbc_bios.bin:GBC:testprog.gbc" "sgb_bios.bin:SGB:testprog.gb"; do
+nobios_MGB=$nobios_GB; nobios_AGB=$nobios_GBC; nobios_SGB2=$nobios_SGB
+for pair in "gb_bios.bin:GB:testprog.gb" "gbc_bios.bin:GBC:testprog.gbc" "sgb_bios.bin:SGB:testprog.gb" "mgb_bios.bin:MGB:testprog.gb" "agb_bios.bin:AGB:testprog.gbc" "sgb2_bios.bin:SGB2:testprog.gb"; do
 	fw="${pair%%:*}"; rest="${pair#*:}"; model="${rest%%:*}"; prog="${rest#*:}"
 	eval "nobios=\$nobios_$model"
 	if [ ! -f "$roms/$fw" ]; then
@@ -454,6 +574,17 @@ for g in "$games"/*.gba "$games"/*.gb "$games"/*.gbc; do
 	stream "$work/g-$n.out" > "$work/g-$n.stream"; stream "$work/g-$n-box.out" > "$work/g-$n-box.stream"
 	check "game:$n" "runs 2,000 frames on the $model $with, Start and A pressed: $(pictures "$work/g-$n.out") different pictures and $(sounds "$work/g-$n.out") sounds in 20 reports; the sandbox gives the native build's digests" \
 		sh -c "[ \$(wc -l < '$work/g-$n.stream') = 20 ] && [ $(pictures "$work/g-$n.out") -ge 5 ] && cmp -s '$work/g-$n.stream' '$work/g-$n-box.stream'"
+	if [ "$model" = GBA ]; then
+		# the same with Idle-loop skipping on: what mGBA found, native against
+		# sandbox, and whether the machine is the one with it off
+		cp -r "$work/g-$n" "$work/gi-$n"
+		printf '%s' "${st%\}},\"idleLoops\":\"on\"}" > "$work/gi-$n/settings"
+		MGBA_SHOW_IDLE=1 nat "gi-$n" "gi-$n" $gp
+		box "gi-$n-box" "gi-$n" $gp
+		stream "$work/gi-$n.out" > "$work/gi-$n.stream"; stream "$work/gi-$n-box.out" > "$work/gi-$n-box.stream"
+		check "game:$n:idle-on" "with Idle-loop skipping on, mGBA says '$(grep '^idle' "$work/gi-$n.out")'; the sandbox gives the native build's digests; the machine is $(cmp -s "$work/gi-$n.stream" "$work/g-$n.stream" && echo "the one with it off" || echo "NOT the one with it off: $(paste -d'|' "$work/gi-$n.stream" "$work/g-$n.stream" | awk -F'|' '$1 != $2' | wc -l) of 20 reports differ, $(paste <(awk '{print $4}' "$work/gi-$n.stream") <(awk '{print $4}' "$work/g-$n.stream") | awk '$1 != $2' | wc -l) in memory, $(paste <(awk '{print $7}' "$work/gi-$n.stream") <(awk '{print $7}' "$work/g-$n.stream") | awk '$1 != $2' | wc -l) in the picture, $(paste <(awk '{print $12}' "$work/gi-$n.stream") <(awk '{print $12}' "$work/g-$n.stream") | awk '$1 != $2' | wc -l) in lag")" \
+			sh -c "cmp -s '$work/gi-$n.stream' '$work/gi-$n-box.stream' && [ -s '$work/gi-$n.stream' ]"
+	fi
 done
 [ "$found" = 1 ] || report "game:*" SKIP "no .gba, .gb or .gbc game in tests/games-local"
 

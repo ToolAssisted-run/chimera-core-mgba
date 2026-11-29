@@ -11,6 +11,7 @@
  */
 #include <stdint.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <unistd.h>
 
 #include "gate-harness.h"
@@ -115,5 +116,17 @@ int main(int argc, char **argv)
 		.save_size = save_size,
 		.save_data = save_data,
 	};
-	return gate_run(&c, &o);
+	const int ret = gate_run(&c, &o);
+	/* MGBA_SHOW_IDLE=1: how mGBA took the Idle-loop skipping setting (its
+	 * idleOptimization: -1 ignore, 0 remove, 1 detect; -9 for no Game Boy Advance) and the idle loop's
+	 * address it found, for the tests */
+	if (getenv("MGBA_SHOW_IDLE"))
+	{
+		extern void mgba_idle_state(int *optimization, uint32_t *loop);
+		int opt;
+		uint32_t loop;
+		mgba_idle_state(&opt, &loop);
+		printf("idle optimization %d loop %08x\n", opt, (unsigned)loop);
+	}
+	return ret;
 }

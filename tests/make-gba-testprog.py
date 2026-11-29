@@ -3,7 +3,7 @@
 cartridge of this repository's own, with GNU as and ld for ARM
 (binutils-arm-none-eabi).
 
-usage: make-gba-testprog.py OUT.gba [nopad] [tilt] [logo=GAME.gba]
+usage: make-gba-testprog.py OUT.gba [nopad] [tilt] [rumble] [logo=GAME.gba]
 
 The header's checksum (byte 0xBD) is written as the console's BIOS checks
 it. The BIOS also checks the logo at 0x04 to 0x9F, which this repository does
@@ -29,6 +29,8 @@ def main():
             syms += ["--defsym", "NOPAD=1"]
         elif arg == "tilt":
             syms += ["--defsym", "TILT=1"]
+        elif arg == "rumble":
+            syms += ["--defsym", "RUMBLE=1"]
         elif arg.startswith("logo="):
             logo = open(arg[5:], "rb").read()[4:0xA0]
         else:

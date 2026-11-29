@@ -10,8 +10,10 @@ name: chimera waterbox core
 #   - the source is the pinned commit, and the package declares the
 #     controls the core has, with key names Chimera knows;
 #   - on the Game Boy Advance and the Game Boy: every button, lag frames,
-#     the picture off, the sound, Power, the saved data, the system bus;
-#     the tilt sensor; the cartridge clock; the four machines; the New
+#     the picture off, the colours, the sound, Power, the saved data, the
+#     system bus; the tilt sensor; the cartridge clock and its start; the
+#     seven models and the registers each starts with; the settings
+#     (idle-loop skipping, opposite directions, the rumble sign); the New
 #     Project window's suggestion; what is refused;
 #   - the sandboxed core gives the native build's results, with a savestate
 #     every frame, in a new sandbox half way, and after a rewind;
@@ -142,7 +144,9 @@ jobs:
                    gb:runs gb:buttons gb:lag gb:screen-off gb:clock gb:sound gb:power gb:save-data gb:bus \
                    consoles:models gb:sandbox gb:presses-change-the-run gb:state-every-frame gb:state-other-box \
                    gb:state-rewind consoles:sandbox refused:wrong-machine refused:no-bios refused:no-game \
-                   refused:not-a-game refused:no-boot-rom engine:project engine:input-polls engine:project-gb; do
+                   refused:not-a-game refused:no-boot-rom consoles:registers consoles:models-sandbox \
+                   settings:idle-loops-off settings:idle-loops-on settings:opposing settings:rumble \
+                   settings:rumble-gba settings:clock-start engine:project engine:input-polls engine:project-gb; do
             grep -q "^$t  *PASS " gate.out || { echo "$t did not pass"; exit 1; }
           done
 

@@ -1,8 +1,8 @@
 # AGENTS.md - mGBA core for Chimera
 
-This repository builds mGBA (https://github.com/mgba-emu/mgba), at its 0.10.5
-release, as a Game Boy Advance, Game Boy, Game Boy Color and Super Game Boy
-core for Chimera (https://github.com/ToolAssisted-run/chimera), a frontend
+This repository builds mGBA (https://github.com/mgba-emu/mgba), at a commit
+of its master branch, as a Game Boy Advance, Game Boy, Game Boy Pocket, Game
+Boy Color and Super Game Boy core for Chimera (https://github.com/ToolAssisted-run/chimera), a frontend
 for tool-assisted speedruns. It produces one file, `mgba.chimeraCore`: mGBA
 compiled to run inside Chimera's sandbox (miniBox), a small program around
 it, and the declarations Chimera reads (buttons, sensors, settings,
@@ -14,9 +14,9 @@ design log, with what was decided, why, and what was measured.
 
 ## Layout
 
-- `extern/mgba` - mGBA at the 0.10.5 tag, a submodule. Only its core is
-  compiled (the processors, the two machines, its utility code, blip_buf
-  and inih); its programs (Qt, SDL, libretro) are not. Never edited in
+- `extern/mgba` - mGBA at a commit of its master branch (docs/PLAN.md
+  names it), a submodule. Only its core is compiled (the processors, the two
+  machines, its utility code and inih); its programs (Qt, SDL, libretro) are not. Never edited in
   place: a change would be a numbered patch in `patches/` (there are none).
 - `meson.build` - the build of both flavors, with mGBA's source list.
 - `waterbox/mgba-core.c` - the program around mGBA: it loads the game, the
@@ -61,9 +61,14 @@ purpose once and seen to fail.
 ## Rules of the repository
 
 - **mGBA's machine, as upstream has it.** The core changes nothing in the
-  emulation. Its options are pinned in `mgba-core.c` (no idle-loop
-  skipping, both of a pair of opposite directions pass, full volume, the
-  Game Boy model chosen); changing one changes every movie.
+  emulation. mGBA's options come from the package's settings (Model,
+  Idle-loop skipping, Opposite directions) or are pinned in `mgba-core.c`
+  (full volume, the model chosen whatever the header says); changing a pinned
+  one changes every movie.
+- **Rumble is the picture only.** The motor's state is noted and, with the
+  Rumble setting on, a sign is drawn into the picture Chimera reads; nothing
+  of the machine reads it, and with the setting off the picture is mGBA's
+  byte for byte.
 - **The machine's own time.** A cartridge's clock starts at the project's
   Clock start and counts the machine's frames (`RTC_FAKE_EPOCH`), and
   `time()` is defined in the core: never the computer's clock.

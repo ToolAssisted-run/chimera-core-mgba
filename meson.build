@@ -10,7 +10,7 @@
 # The files are the ones mGBA's own CMakeLists.txt puts in its libretro core
 # (CORE_SRC): the ARM7TDMI and SM83 processors, the Game Boy Advance and
 # Game Boy machines, mGBA's core and utility code, its file layer over memory
-# and file descriptors, blip_buf and inih. The defines are that core's too:
+# and file descriptors, and inih. The defines are that core's too:
 # no threads (DISABLE_THREADING), no frontend (MGBA_STANDALONE), the small
 # core (MINIMAL_CORE=2: no debugger, no video log, no scripting), and the
 # picture in 32-bit colour. Both flavours compile the SAME sources; only
@@ -35,9 +35,9 @@ if mb == ''
 endif
 
 defs = ['-DM_CORE_GBA', '-DM_CORE_GB', '-DDISABLE_THREADING', '-DMGBA_STANDALONE',
-  '-DMINIMAL_CORE=2', '-D_GNU_SOURCE', '-DHAVE_LOCALE', '-DHAVE_LOCALTIME_R', '-DNDEBUG']
+  '-DMINIMAL_CORE=2', '-DENABLE_VFS', '-DENABLE_VFS_FD', '-D_GNU_SOURCE', '-DHAVE_LOCALE', '-DHAVE_LOCALTIME_R', '-DNDEBUG']
 # one answer from a floating-point expression on every machine (no fused
-# multiply-adds): blip_buf works out its ratio in floating point
+# multiply-adds)
 flags = ['-fwrapv', '-fno-strict-aliasing', '-ffp-contract=off']
 add_project_arguments(defs + flags, language: ['c'])
 
@@ -66,7 +66,6 @@ core_sources = files(
   mg / 'src/core/directories.c',
   mg / 'src/core/input.c',
   mg / 'src/core/interface.c',
-  mg / 'src/core/library.c',
   mg / 'src/core/lockstep.c',
   mg / 'src/core/log.c',
   mg / 'src/core/map-cache.c',
@@ -77,13 +76,13 @@ core_sources = files(
   mg / 'src/core/thread.c',
   mg / 'src/core/tile-cache.c',
   mg / 'src/core/timing.c',
-  # the Game Boy Advance
-  mg / 'src/gb/audio.c',
+  # the Game Boy Advance (its sound chip is the Game Boy's, src/gb/audio.c)
   mg / 'src/gba/audio.c',
   mg / 'src/gba/bios.c',
   mg / 'src/gba/cart/ereader.c',
   mg / 'src/gba/cart/gpio.c',
   mg / 'src/gba/cart/matrix.c',
+  mg / 'src/gba/cart/unlicensed.c',
   mg / 'src/gba/cart/vfame.c',
   mg / 'src/gba/cheats.c',
   mg / 'src/gba/cheats/codebreaker.c',
@@ -108,16 +107,22 @@ core_sources = files(
   mg / 'src/gba/sharkport.c',
   mg / 'src/gba/sio.c',
   mg / 'src/gba/sio/gbp.c',
-  mg / 'src/gba/sio/joybus.c',
   mg / 'src/gba/timer.c',
   mg / 'src/gba/video.c',
   # the Game Boy
+  mg / 'src/gb/audio.c',
   mg / 'src/gb/cheats.c',
   mg / 'src/gb/core.c',
   mg / 'src/gb/gb.c',
   mg / 'src/gb/input.c',
   mg / 'src/gb/io.c',
   mg / 'src/gb/mbc.c',
+  mg / 'src/gb/mbc/huc-3.c',
+  mg / 'src/gb/mbc/licensed.c',
+  mg / 'src/gb/mbc/mbc.c',
+  mg / 'src/gb/mbc/pocket-cam.c',
+  mg / 'src/gb/mbc/tama5.c',
+  mg / 'src/gb/mbc/unlicensed.c',
   mg / 'src/gb/memory.c',
   mg / 'src/gb/overrides.c',
   mg / 'src/gb/serialize.c',
@@ -126,25 +131,35 @@ core_sources = files(
   mg / 'src/gb/sio.c',
   mg / 'src/gb/timer.c',
   mg / 'src/gb/video.c',
-  # utilities
+  # utilities, and mGBA's file layer over memory and file descriptors
   mg / 'src/util/circle-buffer.c',
   mg / 'src/util/configuration.c',
   mg / 'src/util/crc32.c',
   mg / 'src/util/formatting.c',
   mg / 'src/util/gbk-table.c',
   mg / 'src/util/hash.c',
+  mg / 'src/util/md5.c',
+  mg / 'src/util/sha1.c',
   mg / 'src/util/string.c',
   mg / 'src/util/table.c',
+  mg / 'src/util/vector.c',
   mg / 'src/util/vfs.c',
+  mg / 'src/util/audio-buffer.c',
+  mg / 'src/util/audio-resampler.c',
   mg / 'src/util/convolve.c',
   mg / 'src/util/elf-read.c',
-  mg / 'src/util/export.c',
+  mg / 'src/util/geometry.c',
+  mg / 'src/util/image.c',
+  mg / 'src/util/image/export.c',
+  mg / 'src/util/image/font.c',
+  mg / 'src/util/image/png-io.c',
+  mg / 'src/util/interpolator.c',
   mg / 'src/util/patch.c',
   mg / 'src/util/patch-fast.c',
   mg / 'src/util/patch-ips.c',
   mg / 'src/util/patch-ups.c',
-  mg / 'src/util/png-io.c',
   mg / 'src/util/ring-fifo.c',
+  mg / 'src/util/sfo.c',
   mg / 'src/util/text-codec.c',
   mg / 'src/util/vfs/vfs-mem.c',
   mg / 'src/util/vfs/vfs-fifo.c',
@@ -152,7 +167,6 @@ core_sources = files(
   mg / 'src/platform/posix/memory.c',
   # third-party code mGBA carries
   mg / 'src/third-party/inih/ini.c',
-  mg / 'src/third-party/blip_buf/blip_buf.c',
 )
 
 if meson.is_cross_build()

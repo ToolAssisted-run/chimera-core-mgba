@@ -28,7 +28,10 @@
 @ which mGBA's table of cartridges gives a tilt sensor (as Yoshi's Universal
 @ Gravitation has); it then reads the sensor every frame into 0x0300000A (X)
 @ and 0x0300000C (Y), 12 bits each, and leaves the SRAM alone (that
-@ cartridge's sensor sits where SRAM would).
+@ cartridge's sensor sits where SRAM would). With --defsym RUMBLE=1 its game
+@ code is RZWE, which mGBA's table gives a rumble motor (as WarioWare:
+@ Twisted! has, on the cartridge's I/O port); the motor then runs while A is
+@ held.
 @
 @ SPDX-License-Identifier: MIT
 
@@ -37,6 +40,9 @@
 	.endif
 	.ifndef TILT
 	.set TILT, 0
+	.endif
+	.ifndef RUMBLE
+	.set RUMBLE, 0
 	.endif
 
 	.arm
@@ -52,6 +58,8 @@ _start:
 	.ascii "CHIMERATEST "
 	.if TILT
 	.ascii "KYGE"
+	.elseif RUMBLE
+	.ascii "RZWE"
 	.else
 	.ascii "CMGT"
 	.endif
@@ -79,6 +87,15 @@ main:
 	and r2, r2, #0xFF
 	strb r2, [r1]
 	strb r2, [r11, #8]
+	.endif
+
+	.if RUMBLE
+	@ the cartridge's I/O port: readable, pin 3 (the motor) an output
+	ldr r1, =0x080000C4
+	mov r0, #1
+	strh r0, [r1, #4]
+	mov r0, #8
+	strh r0, [r1, #2]
 	.endif
 
 	@ the picture: mode 3, background 2
@@ -151,6 +168,14 @@ frame:
 	and r5, r5, #0x0F
 	orr r4, r4, r5, lsl #8
 	strh r4, [r11, #12]
+	.endif
+
+	.if RUMBLE
+	@ the motor runs while A is held
+	ldr r3, =0x080000C4
+	and r0, r1, #1
+	mov r0, r0, lsl #3
+	strh r0, [r3]
 	.endif
 
 	@ Select held: the picture off

@@ -2,7 +2,7 @@
 """Writes the core's test program: a Game Boy cartridge of this
 repository's own, so the tests need no game of anyone's.
 
-usage: make-testprog.py OUT.gb|OUT.gbc [nopad] [link=master|link=slave]
+usage: make-testprog.py OUT.gb|OUT.gbc [nopad] [rumble] [link=master|link=slave]
 
 The cartridge is 32 KB of program with an MBC3 chip, 8 KB of battery-backed
 memory and the MBC3's clock, the kind of cartridge Pokemon Gold is. The
@@ -21,7 +21,8 @@ frame, at the start of the screen's vertical blank, it:
     Game Boy Color's first palette) and the pitch of a square wave on sound
     channel 1 from the frame count and the buttons.
 
-At power-on it sets C000 to C004 to zero, adds one to the cartridge's memory at A010 and copies it to
+At power-on it keeps the A, B and C registers the console started with at
+C008, C009 and C00A (the boot ROM, or the console's model, leaves them), and sets C000 to C004 to zero, adds one to the cartridge's memory at A010 and copies it to
 C005: how many times this cartridge was started, which shows whether saved
 data was loaded.
 
@@ -87,6 +88,9 @@ def ldh_w(port, value):  # ld a,value ; ldh (port),a
 START = [
     [0xF3],                          # di
     [0x31, 0xFE, 0xFF],              # ld sp,FFFE
+    ld_mem_a(0xC008),                # the registers the console started with
+    [0x78], ld_mem_a(0xC009),        # (A, B and C), which tell its model
+    [0x79], ld_mem_a(0xC00A),        # apart: ld a,b ; ld a,c
     [0xAF],                          # xor a: the work memory's counters start at
     ld_mem_a(0xC000), ld_mem_a(0xC001), ld_mem_a(0xC002),  # zero (it is not
     ld_mem_a(0xC003), ld_mem_a(0xC004),                    # cleared at power-on)
@@ -208,6 +212,23 @@ REST = [
 ]
 
 
+# With "rumble" the cartridge is an MBC5 with a rumble motor and no clock:
+# instead of reading the clock it runs the motor (bit 3 of 4000) while A is
+# held, and stops it when A is let go.
+CLOCK = [
+    [0x3E, 0x08], ld_mem_a(0x4000),
+    [0xAF], ld_mem_a(0x6000),
+    [0x3C], ld_mem_a(0x6000),        # inc a
+    ld_a_mem(0xA000), ld_mem_a(0xC004),
+    [0xAF], ld_mem_a(0x4000),        # back to memory bank 0
+]
+MOTOR = [
+    ld_a_mem(0xC000), [0xE6, 0x01],  # and 01: A
+    [0x07], [0x07], [0x07],          # rlca x3: to bit 3
+    ld_mem_a(0x4000),                # bank 0, the motor on or off
+]
+
+
 def main():
     out = sys.argv[1]
     rom = bytearray(32768)
@@ -222,8 +243,15 @@ def main():
     rom[0x14A] = 0x01
     rom[0x14B] = 0x00
     nopad = "nopad" in sys.argv[2:]
+    rumble = "rumble" in sys.argv[2:]
+    if rumble:
+        rom[0x147] = 0x1E  # MBC5 + rumble + memory + battery
     link = LINK_MASTER if "link=master" in sys.argv[2:] else LINK_SLAVE if "link=slave" in sys.argv[2:] else []
-    code = assemble(START + ([] if nopad else READ_PAD) + link + REST, 0x150)
+    rest = REST
+    if rumble:
+        at = next(i for i in range(len(REST)) if REST[i:i + len(CLOCK)] == CLOCK)
+        rest = REST[:at] + MOTOR + REST[at + len(CLOCK):]
+    code = assemble(START + ([] if nopad else READ_PAD) + link + rest, 0x150)
     rom[0x150:0x150 + len(code)] = code
     # the header's checksum, which the boot ROM checks, and the whole
     # cartridge's, which nothing checks

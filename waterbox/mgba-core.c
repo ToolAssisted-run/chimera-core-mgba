@@ -1,6 +1,6 @@
 /* mgba-core.c - mGBA as a Chimera core: the functions Chimera calls.
  *
- * The machine is mGBA's own (extern/mgba, the 0.10.5 release): its Game Boy
+ * The machine is mGBA's own (extern/mgba, a commit of its master branch): its Game Boy
  * Advance and its Game Boy, Game Boy Color and Super Game Boy, the same
  * code mGBA's own programs run. Those programs (a Qt window, an SDL one,
  * the libretro core) are not built; this file takes their place inside the
@@ -21,7 +21,7 @@
 #include <waterbox_settings.h>
 #include <waterbox_slots.h>
 
-#include <mgba/core/blip_buf.h>
+#include <mgba-util/audio-buffer.h>
 #include <mgba/core/core.h>
 #include <mgba/core/log.h>
 #include <mgba/gb/core.h>
@@ -85,9 +85,11 @@ static struct mLogger g_logger = { .log = log_nothing };
 
 /* ---- the machine -------------------------------------------------------------
  * The machines, as the Model setting names them: the Game Boy Advance runs
- * .gba games; the other three run Game Boy and Game Boy Color games on mGBA's
- * Game Boy (a DMG, a CGB, an SGB). */
-enum Model { kGba, kGb, kGbc, kSgb };
+ * .gba games; the others run Game Boy and Game Boy Color games on mGBA's
+ * Game Boy, as one of its models: the Game Boy (DMG), the Game Boy Pocket
+ * (MGB), the Game Boy Color (CGB), a Game Boy Advance in its Game Boy mode
+ * (AGB), the Super Game Boy (SGB) and the Super Game Boy 2 (SGB2). */
+enum Model { kGba, kGb, kMgb, kGbc, kAgb, kSgb, kSgb2 };
 static enum Model g_model;
 static char g_gameName[256];
 static void *g_romData, *g_biosData;
@@ -104,11 +106,45 @@ static uint32_t g_draw[kStride * kMaxHeight];
 static uint32_t g_picture[kStride * kMaxHeight];
 static unsigned g_width, g_height;
 static bool g_render = true;
+static bool g_rumbleShow;
+static bool g_rumbleOn, g_rumbleFrame;   /* the motor now, and whether it ran this frame */
+
+/* The rumble icon, drawn over the picture's top right corner on a frame in
+ * which the cartridge's motor ran, with the Rumble setting on: a small
+ * console between two pairs of shaking lines, white with a black edge. It
+ * is drawn into the picture Chimera reads only, never into mGBA's. */
+static const char *const kRumbleIcon[] = {
+	"................",
+	".#...######...#.",
+	"#.#..#WWWW#..#.#",
+	"#.#..#W##W#..#.#",
+	"#.#..#WWWW#..#.#",
+	"#.#..#WWWW#..#.#",
+	"#.#..#W#WW#..#.#",
+	".#...#WWWW#...#.",
+	".....######.....",
+	"................",
+};
+enum { kIconW = 16, kIconH = 10 };
+static void draw_rumble(void)
+{
+	if (g_width < kIconW + 2 || g_height < kIconH + 2)
+		return;
+	const unsigned x0 = g_width - kIconW - 1, y0 = 1;
+	for (unsigned y = 0; y < kIconH; y++)
+		for (unsigned x = 0; x < kIconW; x++)
+		{
+			const char c = kRumbleIcon[y][x];
+			if (c == '.')
+				continue;
+			g_picture[(y0 + y) * g_width + x0 + x] = c == 'W' ? 0xFFFFFFFFu : 0xFF000000u;
+		}
+}
 
 static void show(void)
 {
 	unsigned w = 0, h = 0;
-	g_core->desiredVideoDimensions(g_core, &w, &h);
+	g_core->currentVideoSize(g_core, &w, &h);
 	if (w > kStride) w = kStride;
 	if (h > kMaxHeight) h = kMaxHeight;
 	g_width = w;
@@ -125,28 +161,56 @@ static void show(void)
 			out[x] = 0xFF000000u | ((c & 0xFFu) << 16) | (c & 0xFF00u) | ((c >> 16) & 0xFFu);
 		}
 	}
+	if (g_rumbleShow && g_rumbleFrame)
+		draw_rumble();
 }
 
 /* ---- the sound ---------------------------------------------------------------
- * mGBA mixes the console's sound into two blip_buf buffers, one a channel, at
- * the rate it is told; the core asks for 32,768 samples a second, which both
- * machines' clocks divide exactly (16,777,216 / 512 and 4,194,304 / 128):
- * 548.625 samples a frame. Each frame takes all that are there. blip_buf
- * works in whole numbers once its ratio is set, so both builds give the same
- * samples. */
-enum { kAudioRate = 32768, kAudioBuffer = 0x2000, kMaxAudio = 2048 };
+ * mGBA hands over the console's sound at the console's own rate: the Game
+ * Boy's 131,072 samples a second, the Game Boy Advance's 32,768 (65,536,
+ * 131,072 or 262,144 when a game sets a finer resolution in SOUNDBIAS). The
+ * core brings every one of these down to 32,768 by averaging each run of
+ * 1, 2, 4 or 8 samples, carried from one frame to the next: whole numbers
+ * only, so every computer gives the same samples. That is 548.625 a frame on
+ * both consoles (their clocks divide exactly: 16,777,216 / 512 and
+ * 4,194,304 / 128). */
+enum { kAudioRate = 32768, kAudioBuffer = 0x4000, kMaxAudio = 2048, kTake = 4096 };
 static int16_t g_audio[kMaxAudio * 2];
 static int g_audioFrames;
+static int16_t g_take[kTake * 2];
+static int32_t g_sumL, g_sumR;
+static unsigned g_sumCount, g_sumOf;
 
 static void take_sound(void)
 {
-	blip_t *left = g_core->getAudioChannel(g_core, 0);
-	blip_t *right = g_core->getAudioChannel(g_core, 1);
-	int n = blip_samples_avail(left);
-	if (n > kMaxAudio)
-		n = kMaxAudio;
-	g_audioFrames = blip_read_samples(left, g_audio, n, 1);
-	blip_read_samples(right, g_audio + 1, n, 1);
+	struct mAudioBuffer *buffer = g_core->getAudioBuffer(g_core);
+	unsigned of = g_core->audioSampleRate(g_core) / kAudioRate;
+	if (of < 1)
+		of = 1;
+	if (of != g_sumOf)
+	{
+		g_sumOf = of;
+		g_sumL = g_sumR = 0;
+		g_sumCount = 0;
+	}
+	g_audioFrames = 0;
+	size_t n;
+	while ((n = mAudioBufferRead(buffer, g_take, kTake)) > 0)
+		for (size_t i = 0; i < n; i++)
+		{
+			g_sumL += g_take[i * 2];
+			g_sumR += g_take[i * 2 + 1];
+			if (++g_sumCount < of)
+				continue;
+			if (g_audioFrames < kMaxAudio)
+			{
+				g_audio[g_audioFrames * 2] = (int16_t)(g_sumL / (int32_t)of);
+				g_audio[g_audioFrames * 2 + 1] = (int16_t)(g_sumR / (int32_t)of);
+				g_audioFrames++;
+			}
+			g_sumL = g_sumR = 0;
+			g_sumCount = 0;
+		}
 }
 
 /* ---- the controls ------------------------------------------------------------
@@ -208,9 +272,13 @@ static struct mRotationSource g_rotation = {
 static void lux_sample(struct GBALuminanceSource *s) { (void)s; }
 static uint8_t lux_read(struct GBALuminanceSource *s) { (void)s; return (uint8_t)(0xFF - g_axis[kLight]); }
 static struct GBALuminanceSource g_lux = { .sample = lux_sample, .readLuminance = lux_read };
-/* the rumble motor (Drill Dozer, WarioWare: Twisted!) moves nothing here */
-static void rumble_nothing(struct mRumble *r, int on) { (void)r; (void)on; }
-static struct mRumble g_rumble = { .setRumble = rumble_nothing };
+/* The rumble motor (Drill Dozer, WarioWare: Twisted!, Pokemon Pinball): the
+ * core notes whether it ran during a frame. Nothing of the machine reads
+ * this back; with the Rumble setting on, the picture shows it (draw_rumble). */
+static void rumble_reset(struct mRumble *r, bool on) { (void)r; g_rumbleOn = on; g_rumbleFrame |= on; }
+static void rumble_set(struct mRumble *r, bool on, uint32_t since) { (void)r; (void)since; g_rumbleOn = on; g_rumbleFrame |= on; }
+static void rumble_integrate(struct mRumble *r, uint32_t period) { (void)r; (void)period; }
+static struct mRumble g_rumble = { .reset = rumble_reset, .setRumble = rumble_set, .integrate = rumble_integrate };
 
 /* ---- files and settings ------------------------------------------------------ */
 static void *read_file(const char *name, long *size)
@@ -244,6 +312,9 @@ static bool model_named(const char *v, enum Model *out)
 	else if (!strcmp(v, "GB")) *out = kGb;
 	else if (!strcmp(v, "GBC")) *out = kGbc;
 	else if (!strcmp(v, "SGB")) *out = kSgb;
+	else if (!strcmp(v, "MGB")) *out = kMgb;
+	else if (!strcmp(v, "AGB")) *out = kAgb;
+	else if (!strcmp(v, "SGB2")) *out = kSgb2;
 	else return false;
 	return true;
 }
@@ -255,6 +326,9 @@ static const struct { const char *file; long size; const char *gbModel; } kMachi
 	[kGb] = { "gb_bios.bin", 256, "DMG" },
 	[kGbc] = { "gbc_bios.bin", 2304, "CGB" },
 	[kSgb] = { "sgb_bios.bin", 256, "SGB" },
+	[kMgb] = { "mgb_bios.bin", 256, "MGB" },
+	[kAgb] = { "agb_bios.bin", 2304, "AGB" },
+	[kSgb2] = { "sgb2_bios.bin", 256, "SGB2" },
 };
 
 /* ---- Chimera's calls ----------------------------------------------------------- */
@@ -351,17 +425,26 @@ ECL_EXPORT int Init(void)
 		return 0;
 	}
 
-	/* mGBA's options: no idle-loop skipping (the processor runs every
-	 * cycle of a game's waiting loops, as the console does); every pair of
-	 * directions passes as it is held; for the Game Boy models, the model
-	 * chosen whatever the cartridge's header says, and the Super Game Boy's
-	 * border */
+	/* mGBA's options. Idle loops: with the setting off (the default) the
+	 * processor runs every cycle of a game's waiting loops, as the console
+	 * does; on, mGBA looks for them and skips them (its own default,
+	 * "detect"). Opposite directions: allowed (the default), both of Left
+	 * and Right, or Up and Down, reach the game as they are held; blocked,
+	 * mGBA lets neither of a pair through while both are held. For the Game
+	 * Boy models, the model chosen whatever the cartridge's header says, and
+	 * the Super Game Boy's border. */
 	struct mCoreConfig *config = &g_core->config;
-	mCoreConfigSetDefaultValue(config, "idleOptimization", "ignore");
+	char idle[8] = "off", opposite[12] = "allowed";
+	wbx_setting_str("idleLoops", idle, sizeof idle);
+	wbx_setting_str("opposingDirections", opposite, sizeof opposite);
+	mCoreConfigSetDefaultValue(config, "idleOptimization", strcmp(idle, "on") ? "ignore" : "detect");
 	/* the sound at full volume: mGBA's own programs set this from their
 	 * settings, and with nothing set it is silent */
 	mCoreConfigSetDefaultIntValue(config, "volume", 0x100);
-	mCoreConfigSetDefaultIntValue(config, "allowOpposingDirections", 1);
+	mCoreConfigSetDefaultIntValue(config, "allowOpposingDirections", strcmp(opposite, "blocked") ? 1 : 0);
+	char rumble[8] = "off";
+	wbx_setting_str("rumble", rumble, sizeof rumble);
+	g_rumbleShow = !strcmp(rumble, "on");
 	if (!is_gba())
 	{
 		const char *gbModel = kMachine[g_model].gbModel;
@@ -372,12 +455,15 @@ ECL_EXPORT int Init(void)
 		mCoreConfigSetDefaultValue(config, "cgb.sgbModel", gbModel);
 		mCoreConfigSetDefaultIntValue(config, "sgb.borders", 1);
 	}
-	mCoreLoadConfig(g_core);
+	/* the options above, and nothing of a file: mCoreLoadConfig would also
+	 * read mGBA's own settings file on the computer (mCoreConfigLoad) */
+	mCoreLoadForeignConfig(g_core, &g_core->config);
+	/* the BIOS is the core's to give (below): mGBA must never look for one
+	 * in its own folder on the computer */
+	g_core->opts.useBios = false;
 
 	g_core->setVideoBuffer(g_core, g_draw, kStride);
 	g_core->setAudioBufferSize(g_core, kAudioBuffer);
-	blip_set_rates(g_core->getAudioChannel(g_core, 0), g_core->frequency(g_core), kAudioRate);
-	blip_set_rates(g_core->getAudioChannel(g_core, 1), g_core->frequency(g_core), kAudioRate);
 
 	/* the cartridge's clock: the project's date, then the machine's frames */
 	g_core->rtc.override = RTC_CUSTOM_START;
@@ -461,7 +547,7 @@ ECL_EXPORT int Init(void)
 	g_buttonCount = (is_gba() ? kGbaButtons : kGbButtons) + 1;
 	g_axisCount = is_gba() ? kGbaAxes : kGbAxes;
 	memset(g_picture, 0, sizeof g_picture);
-	g_core->desiredVideoDimensions(g_core, &g_width, &g_height);
+	g_core->currentVideoSize(g_core, &g_width, &g_height);
 	g_frameCount = 0;
 	return 1;
 }
@@ -512,6 +598,7 @@ ECL_EXPORT void FrameAdvance(uint64_t packed)
 {
 	(void)packed;
 	g_inputReads = 0;
+	g_rumbleFrame = g_rumbleOn;
 
 	/* Power: pressed (held now and not on the frame before), the console
 	 * starts again from power-on */
@@ -573,7 +660,7 @@ static void list_domains(void)
 		if (blocks[i].flags & mCORE_MEMORY_VIRTUAL)
 			continue;
 		/* the Game Boy Advance's ROM, seen at three places: once */
-		if (is_gba() && (blocks[i].id == REGION_CART1 || blocks[i].id == REGION_CART2 || blocks[i].id == REGION_CART_SRAM))
+		if (is_gba() && (blocks[i].id == GBA_REGION_ROM1 || blocks[i].id == GBA_REGION_ROM2 || blocks[i].id == GBA_REGION_SRAM))
 			continue;
 		/* a Game Boy cartridge's memory: mGBA maps it anew when it writes
 		 * the clock's registers after it, so it has no one place (the bus
@@ -612,20 +699,20 @@ static uint8_t bus_peek(uint32_t a)
 	if (is_gba())
 	{
 		struct GBA *gba = g_core->board;
-		if ((a >> 24) == REGION_IO)
+		if ((a >> 24) == GBA_REGION_IO)
 		{
 			const uint32_t off = a & 0x00FFFFFF;
-			if (off >= SIZE_IO)
+			if (off >= GBA_SIZE_IO)
 				return 0;
 			return (uint8_t)(gba->memory.io[off >> 1] >> ((off & 1) * 8));
 		}
-		if ((a >> 24) == REGION_CART_SRAM || (a >> 24) == REGION_CART_SRAM_MIRROR)
+		if ((a >> 24) == GBA_REGION_SRAM || (a >> 24) == GBA_REGION_SRAM_MIRROR)
 		{
 			const struct GBASavedata *s = &gba->memory.savedata;
 			const uint32_t off = a & 0xFFFF;
-			if ((s->type == SAVEDATA_SRAM && off < SIZE_CART_SRAM) || (s->type == SAVEDATA_SRAM512 && off < SIZE_CART_SRAM512))
+			if ((s->type == GBA_SAVEDATA_SRAM && off < GBA_SIZE_SRAM) || (s->type == GBA_SAVEDATA_SRAM512 && off < GBA_SIZE_SRAM512))
 				return s->data[off];
-			if ((s->type == SAVEDATA_FLASH512 || s->type == SAVEDATA_FLASH1M) && s->currentBank)
+			if ((s->type == GBA_SAVEDATA_FLASH512 || s->type == GBA_SAVEDATA_FLASH1M) && s->currentBank)
 				return s->currentBank[off];
 			return 0xFF;
 		}
@@ -656,9 +743,9 @@ ECL_EXPORT const int64_t *GetBusRanges(int32_t bus)
 	{
 		const struct GBA *gba = g_core->board;
 		const int64_t r[][2] = {
-			{ BASE_BIOS, SIZE_BIOS }, { BASE_WORKING_RAM, SIZE_WORKING_RAM }, { BASE_WORKING_IRAM, SIZE_WORKING_IRAM },
-			{ BASE_IO, SIZE_IO }, { BASE_PALETTE_RAM, SIZE_PALETTE_RAM }, { BASE_VRAM, SIZE_VRAM },
-			{ BASE_OAM, SIZE_OAM }, { BASE_CART0, (int64_t)gba->memory.romSize },
+			{ GBA_BASE_BIOS, GBA_SIZE_BIOS }, { GBA_BASE_EWRAM, GBA_SIZE_EWRAM }, { GBA_BASE_IWRAM, GBA_SIZE_IWRAM },
+			{ GBA_BASE_IO, GBA_SIZE_IO }, { GBA_BASE_PALETTE_RAM, GBA_SIZE_PALETTE_RAM }, { GBA_BASE_VRAM, GBA_SIZE_VRAM },
+			{ GBA_BASE_OAM, GBA_SIZE_OAM }, { GBA_BASE_ROM0, (int64_t)gba->memory.romSize },
 		};
 		for (size_t i = 0; i < sizeof r / sizeof r[0]; i++, n++)
 		{
@@ -858,3 +945,19 @@ ECL_EXPORT const uint8_t *GetSaveDataFileBuffer(int32_t i)
 		return NULL;
 	return g_saveBuf;
 }
+
+#ifndef CHIMERA_GUEST
+/* For the native test runner only (run-native.c, MGBA_SHOW_IDLE): what mGBA
+ * made of the Idle-loop skipping setting, and the loop it found. */
+void mgba_idle_state(int *optimization, uint32_t *loop)
+{
+	*optimization = -9;
+	*loop = 0;
+	if (g_core && is_gba())
+	{
+		const struct GBA *gba = g_core->board;
+		*optimization = gba->idleOptimization;
+		*loop = gba->idleLoop;
+	}
+}
+#endif
