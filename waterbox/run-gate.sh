@@ -616,8 +616,15 @@ if [ -n "$chimera_root" ] && [ -x "$runner" ] && [ -f "$package" ] && [ "$have_a
 	box geng t --frames 300 --press "$(index t "P1 A")":200:101 --press "$(index t "P1 Down")":150:151 --dump-domain WRAM "$work/geng.wram"
 	check "engine:project-gb" "a project of the Game Boy test program on the GB machine plays in Chimera's headless runner to the sandbox runner's memory (the program read the buttons as $(r "$work/engine.wram" padSeen), Down and A)" \
 		sh -c "cmp -s '$work/engine.wram' '$work/geng.wram' && [ '$(r "$work/engine.wram" padSeen)' = 129 ]"
+	# Chimera's turbo states check: a state stored after frames run without
+	# drawing, as a Turbo seek runs them, is the one stored after them drawn
+	rc=0
+	"$runner" --project "$work/proj/test.chimeraProject" "$package" --files "$work/proj" \
+		--check-turbo-states 100,200,300 > "$work/turbo.log" 2>&1 || rc=$?
+	check "engine:turbo-states" "states stored at frames 100, 200 and 300 of the Game Boy Advance test program run without drawing are the ones stored drawing them: $(grep -c ': the same' "$work/turbo.log") of 3 the same$(sed -n 's/^turbo-states   0x[0-9a-f]*, [^:]*: //p' "$work/turbo.log" | sort -u | paste -sd ';' | sed 's/^./; differs in &/')" \
+		[ "$rc" -eq 0 ]
 else
-	for t in engine:project engine:input-polls engine:project-gb; do
+	for t in engine:project engine:input-polls engine:project-gb engine:turbo-states; do
 		report "$t" SKIP "needs CHIMERA_ROOT with build/dll/chimera-run and build/Cores/mgba.chimeraCore, and binutils-arm-none-eabi"
 	done
 fi

@@ -100,12 +100,20 @@ static bool is_gba(void) { return g_model == kGba; }
  * mGBA draws into a buffer in 32-bit colour, red in the low byte. Chimera
  * reads BGRA: the finished picture is copied out with red and blue swapped.
  * The widest is the Super Game Boy's, 256 by 224 with its border; the Game
- * Boy Advance's is 240 by 160 and the Game Boy's 160 by 144. */
+ * Boy Advance's is 240 by 160 and the Game Boy's 160 by 144.
+ *
+ * The picture handed to Chimera and the drawing switch are in no state
+ * (ECL_INVISIBLE). A frame run without drawing, as a Turbo seek runs it,
+ * leaves the picture as it was, so a state stored after one held the last
+ * picture drawn and was not the same bytes as one stored after the same
+ * frames drawn (Chimera's --check-turbo-states). Nothing reads the picture
+ * back: every frame drawn copies it whole from mGBA's own buffer, g_draw,
+ * which mGBA draws into on every frame and which stays in the state. */
 enum { kStride = 256, kMaxHeight = 224 };
 static uint32_t g_draw[kStride * kMaxHeight];
-static uint32_t g_picture[kStride * kMaxHeight];
+ECL_INVISIBLE static uint32_t g_picture[kStride * kMaxHeight];
 static unsigned g_width, g_height;
-static bool g_render = true;
+ECL_INVISIBLE static bool g_render = true;
 static bool g_rumbleShow;
 static bool g_rumbleOn, g_rumbleFrame;   /* the motor now, and whether it ran this frame */
 

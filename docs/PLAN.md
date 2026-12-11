@@ -443,3 +443,36 @@ The owner publishes: the repository, the roster row and the README row.
 The same as above: no Windows, macOS or aarch64 run, no movie replayed in a
 new process, no game played through, no rumble, solar, gyro or real-time
 clock game, no Game Boy Camera or link cable.
+
+## 2026-12-11: the picture and the drawing switch are in no state
+
+Chimera's Turbo seek runs frames without drawing them
+(`SetRenderingEnabled(0)`) and stores states on the way. The picture the core
+hands to Chimera (`g_picture`) and the drawing switch (`g_render`) were in
+ordinary memory, so a state stored after a frame run without drawing held the
+last picture drawn before the seek and the switch off, and a state stored
+after the same frame drawn held that frame's picture and the switch on. The
+machine was the same, but the two states were not the same bytes, and
+TAStudio's state history check reported them as bad. Each core fixes this in
+its own repository, and every core's test script runs Chimera's check for it
+(user-decided, 2026-12-10).
+
+- **The fix**: `g_picture` and `g_render` are `ECL_INVISIBLE`, so no state
+  holds them. Both are output only: every frame drawn copies the whole
+  picture from mGBA's own buffer (`g_draw`), which mGBA draws into on every
+  frame whether the core draws or not, and which stays in the state, as do
+  the picture's size and the rumble sign's flags.
+- **The test**: `engine:turbo-states` runs `chimera-run --check-turbo-states
+  100,200,300` on the Game Boy Advance test program's project, and CI asks
+  for it by name.
+- **Measured** (jaffanator01, Chimera 009340d4): before, frames 100, 200 and
+  300 differed in `g_render` (1 byte) and `g_picture` (156,736 bytes on the
+  Game Boy Advance, 95,296 on the Game Boy); after, all three are the same,
+  in 1.2 s for 4 runs of 300 frames. A state at frame 300 went from 554,118
+  to 550,022 bytes (Game Boy Advance) and from 472,198 to 468,102 (Game Boy).
+  Broken on purpose (`g_picture` back in the state), the test fails naming
+  `g_picture`.
+- **Games**: Another World (Game Boy Advance) and Prince of Persia (Game Boy
+  Color), 600 frames with nothing pressed, from a local folder: the same at
+  frames 200, 400 and 600.
+- **Not proved**: no game with presses, no Super Game Boy game.
