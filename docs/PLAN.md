@@ -475,4 +475,11 @@ its own repository, and every core's test script runs Chimera's check for it
 - **Games**: Another World (Game Boy Advance) and Prince of Persia (Game Boy
   Color), 600 frames with nothing pressed, from a local folder: the same at
   frames 200, 400 and 600.
-- **Not proved**: no game with presses, no Super Game Boy game.
+- **A Super Game Boy game** (2026-12-13): Pokemon Gold on the SGB machine,
+  with its boot ROM, the game's border and colours drawn, from a local
+  folder. 2,400 frames, with A, Start and A pressed at frames 1,800, 2,000
+  and 2,200 (the intro skipped, the title's menu, a new game begun): the
+  same at frames 600, 1,200, 1,800 and 2,400, in 4.0 s for 4 runs; a state
+  is 648,326 bytes. Run on the published package of d3fd148
+  (nightly-2026-12-11) with Chimera 414da0c9.
+- **Not proved**: a game played further than its first menus.
